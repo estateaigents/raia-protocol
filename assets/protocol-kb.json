@@ -1,0 +1,93 @@
+[
+  {
+    "id": "protocol-overview",
+    "topic": "Protocol overview",
+    "keywords": ["what is raia", "raia protocol", "protocol overview", "open standard", "real estate ai agent protocol", "what does raia mean", "what does raia stand for"],
+    "question": "What is the RAIA Protocol?",
+    "answer": "RAIA (Real Estate Artificial Intelligence Agent Protocol) is a free, MIT-licensed open standard that lets AI agents discover, verify, enquire about and transact property with estate agents directly. It is a vertical property schema and trust layer on top of existing open transports: Google A2A for agent-to-agent messaging, Anthropic MCP for model-to-tool connections, and plain HTTPS for registry, consent-token and application endpoints. Like SMTP for email or HTTP for the web, but for property."
+  },
+  {
+    "id": "a2a-and-mcp",
+    "topic": "Open contract layer",
+    "keywords": ["a2a", "agent2agent", "agent to agent", "google a2a", "mcp", "model context protocol", "anthropic mcp", "transport layer", "what is it built on", "built on", "contract layer"],
+    "question": "What is the open contract layer built on (A2A and MCP)?",
+    "answer": "The protocol does not reinvent transport. Agent-to-agent conversation and task routing run on Google's A2A (Agent2Agent) v1.0; model-to-tool calls run on Anthropic's MCP (Model Context Protocol); registry lookups, consent tokens and applications use direct HTTPS. RAIA adds only the property vocabulary and the trust/consent layer on top, so any A2A- or MCP-capable assistant can participate after reading a single discovery card."
+  },
+  {
+    "id": "agent-card-discovery",
+    "topic": "Discovery",
+    "keywords": ["agent card", "agent-card.json", "agent-card", "well-known", "discovery", "how do agents discover", "find an agent", "raia.json", "discovery endpoint"],
+    "question": "How does discovery work (/.well-known/agent-card.json and raia.json)?",
+    "answer": "Two well-known cards do the work on a provider's primary domain. The RAIA card lives at /.well-known/raia.json and carries compliance signals, registry status, MCP endpoint, consent endpoint and the maximum data level the agent may handle. The standard A2A card lives at /.well-known/agent-card.json and carries native A2A skills, messaging and task-routing metadata. Legacy paths /.well-known/raia-agent.json and /.well-known/agent.json persist only as HTTP 308 redirects to those canonical cards. Both schemas and copy-pasteable examples are published in schemas/ and .well-known/ in the repository."
+  },
+  {
+    "id": "canonical-estate-nouns",
+    "topic": "Canonical nouns",
+    "keywords": ["glossary", "glossary.yaml", "nouns", "vocabulary", "canonical nouns", "ubiquitous language", "terms", "dictionary", "estate nouns"],
+    "question": "What are the canonical estate nouns in glossary.yaml?",
+    "answer": "glossary.yaml is the single source of truth for the protocol's ubiquitous language, machine-enforced so implementations cannot drift. Each entry fixes a canonical term (person, asset, organisation, tenancy), its storage table, a plain-English definition, the forbidden synonyms, and the scope where enforcement applies. Agents, SDKs and agency implementations exchange those canonical nouns rather than each inventing synonyms such as 'contact', 'listing' or 'company'."
+  },
+  {
+    "id": "ecosystem-interoperability",
+    "topic": "Ecosystem roles",
+    "keywords": ["interoperate", "ecosystem", "sme", "smes", "small agency", "institution", "institutions", "managed rent", "movehome", "estateaigents", "who uses it", "roles", "three audiences"],
+    "question": "How do SMEs, institutions and consumer marketplaces interoperate on one standard?",
+    "answer": "One vocabulary, three kinds of participant. SME agency platforms (such as EstateAigents.com) speak the protocol so individual agencies gain structured, agent-readable listings and enquiries. Institutional operators (such as Managed.Rent) use the same schemas at portfolio scale for verification and consent tokens. Consumer-facing marketplaces (such as MoveHome.org) act as the demand side where people's own assistants query those agents. Because all three exchange the same canonical nouns and trust envelopes, any agent can reach any of them without bespoke integrations."
+  },
+  {
+    "id": "governance-charter",
+    "topic": "Governance",
+    "keywords": ["governance", "charter", "who governs", "who runs it", "steward", "cic", "change process", "adr", "decision making", "roadmap decisions"],
+    "question": "Who governs the protocol and how are changes decided?",
+    "answer": "The protocol is stewarded by Move Home Organisation CIC, a non-profit community interest company, rather than by any single vendor. CHARTER.md states the mission, licence-neutrality and compatibility commitments; GOVERNANCE.md describes how proposals, ADRs and breaking changes are decided. Anyone may propose a change through the repository; accepted changes are versioned in SPEC.md so implementers can pin a stable target."
+  },
+  {
+    "id": "contributing",
+    "topic": "Contributing",
+    "keywords": ["contribute", "contributing", "pull request", "how do i help", "developer contribution", "issue", "github", "propose a change", "get involved"],
+    "question": "How can a developer contribute?",
+    "answer": "Everything is on GitHub at estateaigents/raia-protocol. CONTRIBUTING.md covers the workflow: open an issue describing the schema or spec gap, then a pull request against the schemas, SPEC.md, examples or SDKs, with tests or conformance fixtures where behaviour changes. Documentation fixes, additional jurisdiction modules and SDK ports are all accepted under the same MIT terms."
+  },
+  {
+    "id": "licensing",
+    "topic": "Licensing",
+    "keywords": ["licence", "license", "mit", "cost", "free", "price", "fees", "royalty", "commercial use", "can i use it commercially", "trademark"],
+    "question": "What licence applies and does it cost anything?",
+    "answer": "The specification and the published schemas, MCP server and SDKs are MIT licensed: free to implement, embed and sell against, with no royalty and no per-transaction fee. The RAIA name and mark are registered trademarks of the steward, so implementations may state conformance but must not imply endorsement. See LICENSE in the repository for the exact terms."
+  },
+  {
+    "id": "schemas-data-levels",
+    "topic": "Schemas and data levels",
+    "keywords": ["schema", "schemas", "json schema", "data level", "l0", "l1", "l2", "l3", "enquiry", "viewing", "property schema", "consent token", "pii"],
+    "question": "Which schemas are published and what are the data levels?",
+    "answer": "Published schemas include agent.json (discovery card), property.json (public property card), enquiry.json (transaction lifecycle plus L0 to L3 data-level envelopes) and viewing.json (a buyer agent proposes up to three slots, the agent confirms one). Data levels run L0 public through L3 sensitive: anything above L0 requires consent tokens and Agent Identity Credentials, so personal data never crosses an agent boundary without an explicit, auditable grant. Field-level detail lives in schemas/ and SPEC.md."
+  },
+  {
+    "id": "quickstart",
+    "topic": "Getting started",
+    "keywords": ["get started", "quickstart", "implement", "how do i implement", "sdk", "python", "typescript", "mcp server", "first step", "example"],
+    "question": "How does an implementer get started?",
+    "answer": "Three steps: publish a discovery card at /.well-known/raia.json plus /.well-known/agent-card.json on your primary domain, expose your MCP tools and A2A endpoint named in that card, then return responses that validate against the published JSON Schemas. Start from the examples in .well-known/, examples/ and samples/, and use the reference MCP server in mcp/ or a client SDK in sdk/ as a working baseline. The current implementer release is v0.2; v1.0 is the certification target."
+  },
+  {
+    "id": "versioning-status",
+    "topic": "Versioning and status",
+    "keywords": ["version", "versioning", "v0.1", "v0.2", "v1.0", "status", "roadmap", "stable", "breaking change", "production ready", "maturity"],
+    "question": "What is the current version and stability status?",
+    "answer": "v0.1 was the historical draft, superseded by v0.2, the current implementer release with schemas, the reference MCP server, SDKs, the consent-token contract and initial jurisdiction modules. v1.0 is the certification target: compatibility freeze, conformance tests and a registry certification process. Implementers should pin a version and track SPEC.md for breaking changes between releases."
+  },
+  {
+    "id": "trust-and-registry",
+    "topic": "Trust layer",
+    "keywords": ["trust", "registry", "verification", "verify agent", "credentials", "identity", "kyc", "aml", "compliance signal", "jurisdiction", "how do i know it is legitimate"],
+    "question": "How does the protocol establish that an agent can be trusted?",
+    "answer": "Trust is asserted in the discovery card and enforced at the transaction: agent identity, licence status, jurisdiction compliance and the maximum permitted data level are all declared, then checked against the RAIA registry. Personal data flows only inside a consent-token envelope, and jurisdiction modules carry the local legal rules rather than hardcoding one country's regime. The trust rules are specified in SECURITY.md and SPEC.md."
+  },
+  {
+    "id": "consumer-question",
+    "topic": "Property search",
+    "keywords": ["find a flat", "find a house", "rent a property", "looking for a property", "listings in", "buy a house", "book a viewing", "property search"],
+    "question": "Can this assistant find me a property?",
+    "answer": "No. This assistant answers developer and protocol questions only, and holds no listings. To search for a home, use a consumer marketplace whose agents speak RAIA, such as MoveHome.org; those agents then query participating estate agency agents over this protocol."
+  }
+]
