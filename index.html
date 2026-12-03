@@ -720,6 +720,175 @@
     text-transform: uppercase;
     color: var(--blue);
   }
+
+  /* Interactive Chapter Explainer Player (Wave 2) */
+  .explainer-player {
+    background: var(--bg-card);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+    margin-bottom: 2.5rem;
+  }
+  @media (min-width: 720px) {
+    .explainer-player { padding: 1.5rem; }
+  }
+  .explainer-player-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .explainer-player-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .explainer-player-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 8px var(--blue);
+    flex-shrink: 0;
+  }
+  .explainer-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 6px;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-elev);
+    font-family: var(--font-mono);
+  }
+  .explainer-mode-btn {
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 0.35rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .explainer-mode-btn:hover { color: var(--text); }
+  .explainer-mode-btn.active {
+    background: var(--blue);
+    color: #ffffff;
+  }
+  .explainer-stage-video {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0B0F1C;
+  }
+  .explainer-stage-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0B0F1C;
+    object-fit: cover;
+  }
+  .explainer-stage-audio {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-bright);
+    background: var(--bg-elev);
+    padding: 1.25rem 1.5rem;
+  }
+  .explainer-stage-audio-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .explainer-stage-audio audio {
+    width: 100%;
+    display: block;
+  }
+  .explainer-hidden { display: none !important; }
+  .explainer-chapters-wrap { margin-top: 1rem; }
+  .explainer-chapters-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.55rem;
+  }
+  .explainer-chapters-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  @media (min-width: 640px) {
+    .explainer-chapters-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 980px) {
+    .explainer-chapters-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .explainer-ch-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.1s;
+  }
+  .explainer-ch-btn:hover {
+    border-color: var(--border-bright);
+    color: var(--text);
+  }
+  .explainer-ch-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-glow);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .explainer-ch-btn .ch-ts {
+    color: var(--blue-bright);
+    font-weight: 600;
+    margin-right: 0.35rem;
+    flex-shrink: 0;
+  }
+  .explainer-ch-btn .ch-text {
+    display: inline-flex;
+    align-items: baseline;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .explainer-ch-btn .ch-play {
+    font-size: 0.65rem;
+    opacity: 0.75;
+    flex-shrink: 0;
+    color: var(--blue);
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -860,11 +1029,58 @@
 
   <section class="block" id="explainer">
     <div class="container">
-      <div class="eyebrow">How it works · Explainer Videos</div>
+      <div class="eyebrow">How it works · Interactive Architecture Walkthrough</div>
       <h2>What is <span class="blue">RAIA Protocol (Real Estate AI Agent Protocol)</span>?</h2>
-      <p class="intro">A plain-English explainer of the protocol, who it's for, and why we built it on open infrastructure.</p>
-      
-      <div class="stack-grid" style="margin-top: 3rem;">
+      <p class="intro">An 84-second chaptered briefing for PropTech developers, CTOs, institutional architects, and AI agent builders — why real estate is stuck in walled gardens and how one open contract layer connects the entire value chain.</p>
+
+      <!-- Interactive Chapter Explainer Player -->
+      <div class="explainer-player" id="raia-explainer-player" data-mode="video" data-active-chapter="0">
+        <div class="explainer-player-head">
+          <div class="explainer-player-title">
+            <span class="explainer-player-dot" aria-hidden="true"></span>
+            <span>84s Open Protocol Walkthrough (Audio + Video)</span>
+          </div>
+          <div class="explainer-mode-toggle" role="group" aria-label="Playback format">
+            <button type="button" class="explainer-mode-btn active" data-explainer-mode="video" aria-pressed="true">MP4 Video</button>
+            <button type="button" class="explainer-mode-btn" data-explainer-mode="audio" aria-pressed="false">MP3 Audio Only</button>
+          </div>
+        </div>
+
+        <div class="explainer-stage-video" id="raia-explainer-video-stage">
+          <video id="raia-explainer-video" src="/assets/media/raia-protocol-explainer.mp4" controls playsinline preload="metadata" aria-label="RAIA Open Protocol 84-second architecture explainer video">
+            <track kind="captions" srclang="en" label="English" />
+          </video>
+        </div>
+
+        <div class="explainer-stage-audio explainer-hidden" id="raia-explainer-audio-stage">
+          <div class="explainer-stage-audio-label">Spoken Architecture Briefing — RAIA Open Protocol (A2A v1.0 + MCP + glossary.yaml)</div>
+          <audio id="raia-explainer-audio" src="/assets/media/raia-protocol-explainer.mp3" controls preload="metadata" aria-label="RAIA Open Protocol 84-second architecture explainer audio"></audio>
+        </div>
+
+        <div class="explainer-chapters-wrap">
+          <div class="explainer-chapters-eyebrow">Jump to Chapter:</div>
+          <div class="explainer-chapters-grid" role="group" aria-label="Explainer chapters">
+            <button type="button" class="explainer-ch-btn active" data-chapter-idx="0" data-chapter-seconds="0" aria-pressed="true">
+              <span class="ch-text"><span class="ch-ts">0:00</span>Walled Gardens</span>
+              <span class="ch-play" aria-hidden="true">▶</span>
+            </button>
+            <button type="button" class="explainer-ch-btn" data-chapter-idx="1" data-chapter-seconds="20" aria-pressed="false">
+              <span class="ch-text"><span class="ch-ts">0:20</span>A2A + MCP + Glossary</span>
+              <span class="ch-play" aria-hidden="true">▶</span>
+            </button>
+            <button type="button" class="explainer-ch-btn" data-chapter-idx="2" data-chapter-seconds="40" aria-pressed="false">
+              <span class="ch-text"><span class="ch-ts">0:40</span>One Harness · Value Chain</span>
+              <span class="ch-play" aria-hidden="true">▶</span>
+            </button>
+            <button type="button" class="explainer-ch-btn" data-chapter-idx="3" data-chapter-seconds="60" aria-pressed="false">
+              <span class="ch-text"><span class="ch-ts">1:00</span>Governance &amp; Adoption</span>
+              <span class="ch-play" aria-hidden="true">▶</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-grid" style="margin-top: 2rem;">
         <!-- Video A -->
         <div class="stack-card">
           <div class="visual">
@@ -1558,6 +1774,111 @@
 
     // Set initial icon states
     updateIcons();
+  })();
+</script>
+
+<script>
+  (function() {
+    var root = document.getElementById('raia-explainer-player');
+    if (!root) return;
+
+    var videoEl = document.getElementById('raia-explainer-video');
+    var audioEl = document.getElementById('raia-explainer-audio');
+    var videoStage = document.getElementById('raia-explainer-video-stage');
+    var audioStage = document.getElementById('raia-explainer-audio-stage');
+    var modeBtns = root.querySelectorAll('[data-explainer-mode]');
+    var chBtns = root.querySelectorAll('[data-chapter-seconds]');
+    var mode = 'video';
+
+    function setActiveChapter(idx) {
+      root.setAttribute('data-active-chapter', String(idx));
+      chBtns.forEach(function(btn) {
+        var isActive = Number(btn.getAttribute('data-chapter-idx')) === idx;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
+    function chapterForTime(sec) {
+      if (sec >= 60) return 3;
+      if (sec >= 40) return 2;
+      if (sec >= 20) return 1;
+      return 0;
+    }
+
+    function applySeek(el, seconds, shouldPlay) {
+      if (!el) return;
+      var doSeek = function() {
+        try { el.currentTime = seconds; } catch (err) {}
+        if (shouldPlay) {
+          var p = el.play();
+          if (p && typeof p.catch === 'function') p.catch(function() {});
+        }
+      };
+      if (el.readyState >= 1) {
+        doSeek();
+      } else {
+        el.addEventListener('loadedmetadata', doSeek, { once: true });
+        try { el.load(); } catch (err) {}
+      }
+    }
+
+    function setMode(nextMode) {
+      if (nextMode !== 'video' && nextMode !== 'audio') return;
+      if (nextMode === mode) return;
+
+      var fromEl = mode === 'video' ? videoEl : audioEl;
+      var toEl = nextMode === 'video' ? videoEl : audioEl;
+      var wasPlaying = fromEl ? !fromEl.paused && !fromEl.ended : false;
+      var currentTime = fromEl ? fromEl.currentTime || 0 : 0;
+
+      if (fromEl) fromEl.pause();
+
+      mode = nextMode;
+      root.setAttribute('data-mode', mode);
+      if (videoStage) videoStage.classList.toggle('explainer-hidden', mode !== 'video');
+      if (audioStage) audioStage.classList.toggle('explainer-hidden', mode !== 'audio');
+
+      modeBtns.forEach(function(btn) {
+        var isActive = btn.getAttribute('data-explainer-mode') === mode;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      applySeek(toEl, currentTime, wasPlaying);
+      setActiveChapter(chapterForTime(currentTime));
+    }
+
+    function seekToChapter(idx, seconds) {
+      setActiveChapter(idx);
+      var target = mode === 'video' ? videoEl : audioEl;
+      var other = mode === 'video' ? audioEl : videoEl;
+      if (other) other.pause();
+      applySeek(target, seconds, true);
+    }
+
+    modeBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        setMode(btn.getAttribute('data-explainer-mode'));
+      });
+    });
+
+    chBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var idx = Number(btn.getAttribute('data-chapter-idx') || '0');
+        var sec = Number(btn.getAttribute('data-chapter-seconds') || '0');
+        seekToChapter(idx, sec);
+      });
+    });
+
+    [videoEl, audioEl].forEach(function(mediaEl) {
+      if (!mediaEl) return;
+      mediaEl.addEventListener('timeupdate', function() {
+        var isCurrent = (mode === 'video' && mediaEl === videoEl) || (mode === 'audio' && mediaEl === audioEl);
+        if (!isCurrent) return;
+        setActiveChapter(chapterForTime(mediaEl.currentTime || 0));
+      });
+    });
   })();
 </script>
 
