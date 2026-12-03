@@ -680,6 +680,46 @@
     text-decoration: none;
   }
   .cic-why-links .cic-link-secondary:hover { color: var(--text); text-decoration: underline; }
+
+  /* Editorial quote band */
+  .quote-band {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--flow-bg);
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  }
+  .quote-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+  .quote-band blockquote { margin: 0; }
+  .quote-mark {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 0.5;
+    color: var(--blue);
+    margin-bottom: 1.25rem;
+  }
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0 0 1.25rem;
+  }
+  .quote-attr {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -782,6 +822,16 @@
           </svg>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="quote-band" aria-label="Editorial quote">
+    <div class="quote-inner">
+      <blockquote>
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <p class="quote-text">I skate to where the puck is going to be, not where it has been.</p>
+        <cite class="quote-attr">Wayne Gretzky</cite>
+      </blockquote>
     </div>
   </section>
 
@@ -1511,5 +1561,6 @@
   })();
 </script>
 
+<script src="/assets/protocol-chat.js" defer></script>
 </body>
 </html>
