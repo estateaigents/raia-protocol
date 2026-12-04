@@ -790,6 +790,7 @@
     color: #ffffff;
   }
   .explainer-stage-video {
+    position: relative;
     border-radius: var(--radius-sm);
     overflow: hidden;
     border: 1px solid var(--border);
@@ -801,6 +802,28 @@
     aspect-ratio: 16 / 9;
     background: #0B0F1C;
     object-fit: cover;
+  }
+  .explainer-play-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    border: 0; padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .explainer-play-overlay:hover .explainer-play-icon { transform: scale(1.08); }
+  .explainer-play-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 32px var(--blue-glow);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .explainer-play-icon::before {
+    content: '';
+    border-left: 20px solid #ffffff;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    margin-left: 5px;
   }
   .explainer-stage-audio {
     border-radius: var(--radius-sm);
@@ -1031,14 +1054,14 @@
     <div class="container">
       <div class="eyebrow">How it works · Interactive Architecture Walkthrough</div>
       <h2>What is <span class="blue">RAIA Protocol (Real Estate AI Agent Protocol)</span>?</h2>
-      <p class="intro">An 84-second chaptered briefing for PropTech developers, CTOs, institutional architects, and AI agent builders — why real estate is stuck in walled gardens and how one open contract layer connects the entire value chain.</p>
+      <p class="intro">A 90-second chaptered briefing for PropTech developers, CTOs, institutional architects, and AI agent builders — why real estate is stuck in walled gardens and how one open contract layer connects the entire value chain.</p>
 
       <!-- Interactive Chapter Explainer Player -->
       <div class="explainer-player" id="raia-explainer-player" data-mode="video" data-active-chapter="0">
         <div class="explainer-player-head">
           <div class="explainer-player-title">
             <span class="explainer-player-dot" aria-hidden="true"></span>
-            <span>84s Open Protocol Walkthrough (Audio + Video)</span>
+            <span>90s Open Protocol Walkthrough (Audio + Video)</span>
           </div>
           <div class="explainer-mode-toggle" role="group" aria-label="Playback format">
             <button type="button" class="explainer-mode-btn active" data-explainer-mode="video" aria-pressed="true">MP4 Video</button>
@@ -1047,33 +1070,36 @@
         </div>
 
         <div class="explainer-stage-video" id="raia-explainer-video-stage">
-          <video id="raia-explainer-video" src="/assets/media/raia-protocol-explainer.mp4" controls playsinline preload="metadata" aria-label="RAIA Open Protocol 84-second architecture explainer video">
+          <video id="raia-explainer-video" src="/assets/media/estateaigents-org-neon-jodi.mp4" poster="assets/media/estateaigents-org-neon-poster.jpg" playsinline preload="none" aria-label="RAIA Open Protocol 90-second architecture explainer video">
             <track kind="captions" srclang="en" label="English" />
           </video>
+          <button type="button" class="explainer-play-overlay" id="raia-explainer-play" aria-label="Play the 90-second RAIA Protocol explainer">
+            <span class="explainer-play-icon" aria-hidden="true"></span>
+          </button>
         </div>
 
         <div class="explainer-stage-audio explainer-hidden" id="raia-explainer-audio-stage">
           <div class="explainer-stage-audio-label">Spoken Architecture Briefing — RAIA Open Protocol (A2A v1.0 + MCP + glossary.yaml)</div>
-          <audio id="raia-explainer-audio" src="/assets/media/raia-protocol-explainer.mp3" controls preload="metadata" aria-label="RAIA Open Protocol 84-second architecture explainer audio"></audio>
+          <audio id="raia-explainer-audio" src="/assets/media/estateaigents-org-neon-jodi.mp3" controls preload="none" aria-label="RAIA Open Protocol 90-second architecture explainer audio"></audio>
         </div>
 
         <div class="explainer-chapters-wrap">
           <div class="explainer-chapters-eyebrow">Jump to Chapter:</div>
           <div class="explainer-chapters-grid" role="group" aria-label="Explainer chapters">
             <button type="button" class="explainer-ch-btn active" data-chapter-idx="0" data-chapter-seconds="0" aria-pressed="true">
-              <span class="ch-text"><span class="ch-ts">0:00</span>Walled Gardens</span>
+              <span class="ch-text"><span class="ch-ts">0:00</span>The PropTech Interoperability Bottleneck</span>
               <span class="ch-play" aria-hidden="true">▶</span>
             </button>
-            <button type="button" class="explainer-ch-btn" data-chapter-idx="1" data-chapter-seconds="20" aria-pressed="false">
-              <span class="ch-text"><span class="ch-ts">0:20</span>A2A + MCP + Glossary</span>
+            <button type="button" class="explainer-ch-btn" data-chapter-idx="1" data-chapter-seconds="27" aria-pressed="false">
+              <span class="ch-text"><span class="ch-ts">0:27</span>Canonical Schema + Open A2A &amp; MCP</span>
               <span class="ch-play" aria-hidden="true">▶</span>
             </button>
-            <button type="button" class="explainer-ch-btn" data-chapter-idx="2" data-chapter-seconds="40" aria-pressed="false">
-              <span class="ch-text"><span class="ch-ts">0:40</span>One Harness · Value Chain</span>
+            <button type="button" class="explainer-ch-btn" data-chapter-idx="2" data-chapter-seconds="48" aria-pressed="false">
+              <span class="ch-text"><span class="ch-ts">0:48</span>Live Agent-to-Agent Transactions</span>
               <span class="ch-play" aria-hidden="true">▶</span>
             </button>
-            <button type="button" class="explainer-ch-btn" data-chapter-idx="3" data-chapter-seconds="60" aria-pressed="false">
-              <span class="ch-text"><span class="ch-ts">1:00</span>Governance &amp; Adoption</span>
+            <button type="button" class="explainer-ch-btn" data-chapter-idx="3" data-chapter-seconds="71" aria-pressed="false">
+              <span class="ch-text"><span class="ch-ts">1:11</span>Build Once, Interoperate Everywhere</span>
               <span class="ch-play" aria-hidden="true">▶</span>
             </button>
           </div>
@@ -1788,7 +1814,20 @@
     var audioStage = document.getElementById('raia-explainer-audio-stage');
     var modeBtns = root.querySelectorAll('[data-explainer-mode]');
     var chBtns = root.querySelectorAll('[data-chapter-seconds]');
+    var playOverlay = document.getElementById('raia-explainer-play');
     var mode = 'video';
+
+    function revealVideo() {
+      if (playOverlay) playOverlay.classList.add('explainer-hidden');
+      if (videoEl) videoEl.controls = true;
+    }
+
+    function startVideo() {
+      if (!videoEl) return;
+      revealVideo();
+      var p = videoEl.play();
+      if (p && typeof p.catch === 'function') p.catch(function() {});
+    }
 
     function setActiveChapter(idx) {
       root.setAttribute('data-active-chapter', String(idx));
@@ -1800,9 +1839,9 @@
     }
 
     function chapterForTime(sec) {
-      if (sec >= 60) return 3;
-      if (sec >= 40) return 2;
-      if (sec >= 20) return 1;
+      if (sec >= 71) return 3;
+      if (sec >= 48) return 2;
+      if (sec >= 27) return 1;
       return 0;
     }
 
@@ -1867,9 +1906,21 @@
       btn.addEventListener('click', function() {
         var idx = Number(btn.getAttribute('data-chapter-idx') || '0');
         var sec = Number(btn.getAttribute('data-chapter-seconds') || '0');
+        if (mode === 'video') revealVideo();
         seekToChapter(idx, sec);
       });
     });
+
+    if (playOverlay) playOverlay.addEventListener('click', startVideo);
+
+    if (videoEl) {
+      videoEl.addEventListener('ended', function() {
+        videoEl.controls = false;
+        if (playOverlay) playOverlay.classList.remove('explainer-hidden');
+        videoEl.load();
+        setActiveChapter(0);
+      });
+    }
 
     [videoEl, audioEl].forEach(function(mediaEl) {
       if (!mediaEl) return;
