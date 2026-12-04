@@ -1,1011 +1,1525 @@
 <!DOCTYPE html>
-<html lang="en" suppressHydrationWarning>
+<html lang="en" class="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
-  (function() {
-    var theme = localStorage.getItem('theme') || 'dark';
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
     document.documentElement.className = theme;
   })();
 </script>
-<title>The RAIA Charter — An Open Standard for Property AI</title>
+<title>The RAiA Charter — An Open Standard for Property AI · EstateAigents.org</title>
 <link rel="canonical" href="https://estateaigents.org/charter.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="shortcut icon" href="/favicon.svg">
-<meta name="description" content="The founding document of RAIA Protocol. An open standard for property AI, governed by Move Home Organisation CIC.">
+<meta name="description" content="The founding document of RAiA Protocol. An open standard for property AI, governed by Move Home Organisation CIC.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Default Dark Mode (root / .dark class) */
-  :root, .dark {
-    --black: #F8FAFC;
-    --white: #0B0F1C;
-    --off-white: #121A2E;
-    --accent: #06B6D4;
-    --accent-light: rgba(6, 182, 212, 0.15);
-    --mid: #94A3B8;
-    --border: #1E293B;
-    --code-bg: #1E293B;
-    --nav-bg: rgba(11, 15, 28, 0.92);
+  /* =========================================================================
+     EstateAigents Family Editorial Shell + Open-Protocol Developer Accent
+     Aligned with EstateAigents.com & Managed.Rent (Kanit / Inter / IBM Plex Mono)
+     ========================================================================= */
+  :root,
+  html.light {
+    --paper: #FFFFFF;
+    --paper-2: #F6F6F6;
+    --paper-3: #EEEEEE;
+    --header-bg: rgba(255, 255, 255, 0.92);
+
+    --ink: #0A0A0A;
+    --ink-2: #1A1A1A;
+    --ink-3: #333333;
+    --ink-soft: #545454;
+    --ink-muted: #737373;
+
+    --line: #E5E5E5;
+    --line-strong: #0A0A0A;
+
+    /* Open-protocol developer accent (cyan-teal) */
+    --accent: #0891B2;
+    --accent-hover: #0E7490;
+    --accent-bright: #06B6D4;
+    --accent-soft: #ECFEFF;
+    --accent-border: #A5F3FC;
+    --accent-ink: #0E7490;
+
+    /* Primary CTA button (matches Managed.Rent crisp black CTA) */
+    --cta-bg: #0A0A0A;
+    --cta-hover: #262626;
+    --cta-ink: #FFFFFF;
+
+    /* Terminal / Code surface */
+    --code-surface: #0D1117;
+    --code-border: #1F2937;
+    --code-ink: #E6EDF3;
+    --code-inline-bg: #F1F5F9;
+    --code-inline-ink: #0F172A;
+
+    /* Semantic badges */
+    --badge-ok-bg: #ECFDF5;
+    --badge-ok-ink: #047857;
+    --badge-warn-bg: #FEF2F2;
+    --badge-warn-ink: #B91C1C;
+
+    /* Mark colors */
+    --mark-bg: #FFFFFF;
+    --mark-primary: #0891B2;
+    --mark-base: #0E7490;
+    --mark-eye: #FFFFFF;
+
+    /* Typography & Layout */
+    --font-brand: 'Kanit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Kanit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    --font-serif: Georgia, 'Times New Roman', serif;
+
+    --container-wide: 78rem;
+    --container-prose: 54rem;
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
   }
 
-  /* Light Mode (.light class) */
-  .light {
-    --black: #0F172A;
-    --white: #FAFAF9;
-    --off-white: #F1F1EF;
-    --accent: #0891B2;
-    --accent-light: #CFFAFE;
-    --mid: #475569;
-    --border: #CBD5E1;
-    --code-bg: #F1F5F9;
-    --nav-bg: rgba(250, 250, 248, 0.92);
+  html.dark {
+    --paper: #0B0F1A;
+    --paper-2: #111827;
+    --paper-3: #172033;
+    --header-bg: rgba(11, 15, 26, 0.92);
+
+    --ink: #F8FAFC;
+    --ink-2: #E2E8F0;
+    --ink-3: #CBD5E1;
+    --ink-soft: #94A3B8;
+    --ink-muted: #64748B;
+
+    --line: #1E293B;
+    --line-strong: #38BDF8;
+
+    --accent: #06B6D4;
+    --accent-hover: #22D3EE;
+    --accent-bright: #22D3EE;
+    --accent-soft: rgba(6, 182, 212, 0.14);
+    --accent-border: rgba(6, 182, 212, 0.35);
+    --accent-ink: #22D3EE;
+
+    --cta-bg: #06B6D4;
+    --cta-hover: #22D3EE;
+    --cta-ink: #04121A;
+
+    --code-surface: #070B14;
+    --code-border: #1E293B;
+    --code-ink: #E6EDF3;
+    --code-inline-bg: #1E293B;
+    --code-inline-ink: #E2E8F0;
+
+    --badge-ok-bg: rgba(16, 185, 129, 0.14);
+    --badge-ok-ink: #34D399;
+    --badge-warn-bg: rgba(239, 68, 68, 0.14);
+    --badge-warn-ink: #F87171;
+
+    --mark-bg: #0B0F1A;
+    --mark-primary: #06B6D4;
+    --mark-base: #0891B2;
+    --mark-eye: #0B0F1A;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+
+  html, body { overflow-x: clip; }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  html.light { color-scheme: light; }
+  html.dark { color-scheme: dark; }
 
   body {
-    background: var(--white);
-    color: var(--black);
-    font-family: 'Inter', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
   }
 
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    background: var(--nav-bg);
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  a { color: inherit; }
+  img, svg { max-width: 100%; display: block; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  section[id], div[id] { scroll-margin-top: 5.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  @media (min-width: 768px) {
+    .wrap { padding: 0 24px; }
+  }
+
+  .wrap-prose {
+    width: 100%;
+    max-width: var(--container-prose);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  @media (min-width: 768px) {
+    .wrap-prose { padding: 0 24px; }
+  }
+
+  .icon-sm { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ── Sticky Family Header ─────────────────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(12px);
     border-top: 3px solid var(--accent);
-    padding: 0 48px;
-    height: 60px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
   }
 
-  .nav-logo {
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .mark-bg { fill: var(--mark-bg); }
+  .mark-primary { fill: var(--mark-primary); }
+  .mark-base { fill: var(--mark-base); }
+  .mark-eye { fill: var(--mark-eye); }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+    font-family: var(--font-brand);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .wordmark-accent { color: var(--accent); }
+  .wordmark-tld { color: var(--ink-muted); font-weight: 600; font-size: 0.92em; }
+
+  .header-right {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--black);
-    text-decoration: none;
+    gap: 20px;
   }
 
-  .logo-text { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--black); }
-  .logo-accent { color: var(--accent); }
-  .logo-tld { color: var(--mid); font-weight: 400; font-size: 14px; margin-left: 1px; }
-
-  .raia-mark {
-    width: 26px;
-    height: 26px;
-    border-radius: 4px;
-    display: block;
-    flex-shrink: 0;
-    image-rendering: pixelated;
-    image-rendering: -moz-crisp-edges;
-    image-rendering: crisp-edges;
+  .desktop-nav { display: none; }
+  @media (min-width: 1024px) {
+    .desktop-nav { display: block; }
   }
-
-  .nav-links {
+  .desktop-nav ul {
+    list-style: none;
     display: flex;
     align-items: center;
     gap: 24px;
-    list-style: none;
   }
-
-  .nav-links a {
-    font-size: 14px;
-    color: var(--mid);
+  .desktop-nav a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-soft);
     text-decoration: none;
-    transition: color 0.2s;
+    transition: color 140ms ease;
+    white-space: nowrap;
+  }
+  .desktop-nav a:hover,
+  .desktop-nav a[aria-current="page"] { color: var(--ink); }
+  .desktop-nav a[aria-current="page"] {
+    font-weight: 600;
+    color: var(--accent-ink);
   }
 
-  .nav-links a:hover { color: var(--black); }
-  .nav-links a.active { color: var(--black); font-weight: 500; }
-
-  .nav-cta {
-    background: var(--black);
-    color: var(--white) !important;
-    padding: 8px 18px;
-    border-radius: 6px;
-    font-size: 13px !important;
-    font-weight: 500;
-    transition: background 0.2s !important;
-  }
-  .nav-cta:hover { background: #333 !important; }
-
-  .nav-cta-secondary {
-    border: 1px solid var(--border);
-    color: var(--black) !important;
-    padding: 7px 14px;
-    border-radius: 6px;
-    font-size: 13px !important;
-    font-weight: 500;
-    transition: all 0.2s !important;
-  }
-  .nav-cta-secondary:hover {
-    border-color: var(--accent) !important;
-    color: var(--accent) !important;
-  }
-
-  .nav-hamburger {
+  .header-actions {
     display: none;
-    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  @media (min-width: 1024px) {
+    .header-actions { display: inline-flex; }
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    align-items: center;
-    gap: 5px;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
     cursor: pointer;
-    background: none;
-    border: none;
-    padding: 10px 12px 10px 8px;
-    min-width: 44px;
-    min-height: 44px;
+    transition: border-color 140ms ease, color 140ms ease;
   }
-  .nav-hamburger span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--black);
-    border-radius: 2px;
-    transition: transform 0.2s, opacity 0.2s;
-  }
-  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .icon-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .icon-btn svg { width: 18px; height: 18px; }
 
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 60px; left: 0; right: 0;
-    z-index: 99;
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 8px 24px 24px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-  }
-  .mobile-menu.open { display: block; }
-  .mobile-menu ul { list-style: none; display: flex; flex-direction: column; }
-  .mobile-menu ul li a {
-    display: block;
-    padding: 14px 0;
-    font-size: 15px;
-    color: var(--black);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    transition: color 0.2s;
-  }
-  .mobile-menu ul li a:hover { color: var(--accent); }
-  .mobile-menu ul li:last-child a { border-bottom: none; }
-  .mobile-cta {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 8px;
-    background: var(--black) !important;
-    color: var(--white) !important;
-    padding: 10px 20px !important;
-    border-radius: 6px;
-    font-size: 14px !important;
-    font-weight: 500;
-    margin-top: 8px;
-    border-bottom: none !important;
-  }
-  .mobile-cta:hover { background: #333 !important; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-badge {
+  .mobile-controls {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--accent-light);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 5px 12px;
-    border-radius: 20px;
-    margin-bottom: 28px;
-    font-family: 'DM Mono', monospace;
-    letter-spacing: 0.02em;
   }
-  .hero-badge::before {
-    content: '';
-    width: 6px; height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
+  @media (min-width: 1024px) {
+    .mobile-controls { display: none; }
   }
-
-  .charter-hero {
-    padding: 120px 48px 64px;
-    max-width: 860px;
-    margin: 0 auto;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards;
-    animation-delay: 0.1s;
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
   }
 
-  .charter-hero h1 {
-    font-family: 'Inter', sans-serif;
-    font-size: 52px;
-    font-weight: 900;
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-    color: var(--black);
-    margin-bottom: 16px;
+  /* Mobile Full-Viewport Dialog Drawer */
+  dialog.mobile-drawer {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
   }
-
-  .charter-hero-subtitle {
-    font-size: 20px;
-    color: var(--accent);
-    font-weight: 500;
-    margin-bottom: 16px;
-    letter-spacing: -0.01em;
-  }
-
-  .charter-hero-meta {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: var(--mid);
-    line-height: 1.7;
-    margin-top: 20px;
-  }
-
-  .jump-nav {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 0 48px 48px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards;
-    animation-delay: 0.25s;
-  }
-
-  .jump-nav-inner {
-    background: var(--off-white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 24px 28px;
-  }
-
-  .jump-nav-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--mid);
-    margin-bottom: 14px;
-  }
-
-  .jump-nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-  }
-
-  .jump-nav-links a {
-    font-size: 13px;
-    color: var(--accent);
-    text-decoration: none;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 6px 14px;
-    transition: border-color 0.2s, background 0.2s;
-    display: inline-block;
-  }
-  .jump-nav-links a:hover { border-color: var(--accent); background: var(--accent-light); }
-
-  .charter-body {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 0 48px 80px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards;
-    animation-delay: 0.4s;
-  }
-
-  .charter-section {
-    margin-bottom: 64px;
-    padding-top: 32px;
-    border-top: 2px solid var(--border);
-  }
-
-  .charter-section-eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .charter-section h2 {
-    font-family: 'Inter', sans-serif;
-    font-size: 26px;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    color: var(--black);
-    margin-bottom: 28px;
-  }
-
-  .charter-section h3 {
-    font-family: 'Inter', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--black);
-    margin: 32px 0 12px;
-    letter-spacing: -0.01em;
-  }
-
-  .charter-prose p {
-    font-size: 15px;
-    color: var(--black);
-    opacity: 0.85;
-    line-height: 1.75;
-    margin-bottom: 16px;
-  }
-
-  .charter-prose p:last-child { margin-bottom: 0; }
-  .charter-prose strong { color: var(--black); font-weight: 600; }
-
-  .charter-prose a { color: var(--accent); text-decoration: none; }
-  .charter-prose a:hover { text-decoration: underline; }
-
-  .charter-prose em { font-style: italic; }
-
-  .charter-prose blockquote {
-    border-left: 3px solid var(--accent);
-    padding: 12px 0 12px 20px;
-    margin: 20px 0;
-    color: #555;
-  }
-  .charter-prose blockquote p {
-    font-style: italic;
-    margin-bottom: 8px;
-  }
-  .charter-prose blockquote p:last-child { margin-bottom: 0; }
-  .charter-prose blockquote cite {
-    display: block;
-    font-size: 13px;
-    font-family: 'DM Mono', monospace;
-    color: var(--mid);
-    font-style: normal;
-    margin-top: 8px;
-  }
-
-  .charter-prose pre {
-    background: var(--code-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px 20px;
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    line-height: 1.7;
-    overflow-x: auto;
-    margin: 16px 0;
-    color: var(--black);
-  }
-
-  .charter-prose ul, .charter-prose ol {
-    padding-left: 24px;
-    margin-bottom: 16px;
-  }
-  .charter-prose li {
-    font-size: 15px;
-    color: var(--black);
-    opacity: 0.85;
-    line-height: 1.75;
-    margin-bottom: 6px;
-  }
-  .charter-prose li strong { color: var(--black); }
-
-  .charter-prose hr {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 32px 0;
-  }
-
-  .cic-rationale-callout {
-    background: var(--accent-light);
-    border: 1px solid rgba(37, 99, 255, 0.25);
-    border-left: 4px solid var(--accent);
-    border-radius: 8px;
-    padding: 24px 28px;
-    margin: 24px 0;
-  }
-  .cic-rationale-callout p {
-    color: #1a1a3e !important;
-    margin-bottom: 10px;
-  }
-  .cic-rationale-callout p:last-child { margin-bottom: 0 !important; }
-
-  .charter-refs {
-    font-size: 13px;
-    color: var(--mid);
-    margin-top: 28px;
-    border-top: 1px solid var(--border);
-    padding-top: 16px;
-    font-family: 'DM Mono', monospace;
-    line-height: 1.8;
-  }
-  .charter-refs strong {
-    color: var(--black);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 8px;
-  }
-  .charter-refs a { color: var(--accent); }
-
-  .principles-list { list-style: none; padding: 0; }
-  .principles-list li {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-  .principles-list li:last-child { border-bottom: none; }
-  .principle-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    color: var(--accent);
-    font-weight: 500;
-    flex-shrink: 0;
-    min-width: 28px;
-    padding-top: 2px;
-  }
-  .principle-content strong {
-    display: block;
-    font-size: 15px;
-    color: var(--black);
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .principle-content p {
-    margin-bottom: 0 !important;
-  }
-
-  .charter-footer-meta {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: var(--mid);
-    background: var(--off-white);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 24px 48px;
-    max-width: 100%;
-    line-height: 1.8;
-  }
-
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 40px 48px;
-    max-width: 1100px;
-    margin: 0 auto;
+  dialog.mobile-drawer::backdrop { background: rgba(10, 10, 10, 0.7); }
+  .drawer-head {
+    height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0 20px;
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--line);
+  }
+  .drawer-nav { padding: 8px 20px 28px; }
+  .drawer-nav ul { list-style: none; display: flex; flex-direction: column; }
+  .drawer-nav li a {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .drawer-nav li a[aria-current="page"] { color: var(--accent-ink); font-weight: 600; }
+  .drawer-cta { margin-top: 20px; width: 100%; justify-content: center; }
+
+  /* ── Shared Buttons ───────────────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    white-space: nowrap;
+  }
+  .btn-lg { min-height: 46px; padding: 0 22px; font-size: 0.9375rem; }
+  .btn-primary {
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+  }
+  .btn-primary:hover { background: var(--cta-hover); }
+  .btn-secondary {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-secondary:hover { border-color: var(--line-strong); }
+  .btn-accent {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: var(--accent-border);
+  }
+  .btn-accent:hover { border-color: var(--accent); }
+
+  /* ── Editorial Section Cadence ────────────────────────────────────────── */
+  .band {
+    padding: 56px 0;
+    background: var(--paper);
+  }
+  @media (min-width: 768px) {
+    .band { padding: 80px 0; }
+  }
+  .band-raised { background: var(--paper-2); }
+  .band-sunk { background: var(--paper-3); }
+  .band + .band,
+  section + section { border-top: 1px solid var(--line); }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-ink);
+  }
+  .eyebrow-muted {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
   }
 
-  .footer-left { font-size: 13px; color: var(--mid); line-height: 1.7; }
-  .footer-left a { color: var(--accent); text-decoration: none; }
-  .footer-left a:hover { text-decoration: underline; }
-
-  .footer-links { display: flex; gap: 24px; list-style: none; }
-  .footer-links a { font-size: 13px; color: var(--mid); text-decoration: none; transition: color 0.2s; }
-  .footer-links a:hover { color: var(--black); }
-
-  @media (max-width: 768px) {
-    nav { padding: 0 24px; }
-    .nav-links { display: none; }
-    .nav-hamburger { display: flex; }
-    .charter-hero { padding: 100px 24px 48px; }
-    .charter-hero h1 { font-size: 36px; }
-    .jump-nav { padding: 0 24px 36px; }
-    .charter-body { padding: 0 24px 60px; }
-    .charter-footer-meta { padding: 20px 24px; }
-    footer { flex-direction: column; gap: 24px; align-items: flex-start; padding: 32px 24px; }
-    .footer-links { flex-wrap: wrap; gap: 14px 20px; }
+  .section-heading {
+    margin-top: 10px;
+    max-width: 48rem;
+    font-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.75rem);
+    line-height: 1.08;
   }
+  .section-lead {
+    margin-top: 14px;
+    max-width: 44rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .section-body { margin-top: 40px; }
+
+  .code-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: var(--radius-xs);
+    background: var(--code-inline-bg);
+    color: var(--code-inline-ink);
+    border: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .code-chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+  /* ── Unified 4-Site EstateAigents Family Footer ───────────────────────── */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .ecosystem-bar {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-2);
+    padding: 36px 0;
+  }
+  .ecosystem-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 18px;
+  }
+  .ecosystem-sub {
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .ecosystem-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .ecosystem-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .ecosystem-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .eco-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    text-decoration: none;
+    transition: border-color 140ms ease;
+  }
+  .eco-card:hover { border-color: var(--line-strong); }
+  .eco-card.eco-current {
+    border-color: var(--accent);
+    box-shadow: inset 0 2px 0 0 var(--accent);
+  }
+  .eco-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .eco-name {
+    font-family: var(--font-brand);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .eco-card:hover .eco-name { text-decoration: underline; text-underline-offset: 3px; }
+  .eco-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+  .eco-pill {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border: 1px solid var(--accent-border);
+  }
+  .eco-desc {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .footer-main { padding: 48px 0 40px; }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  @media (min-width: 640px) {
+    .footer-cols { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .footer-cols { grid-template-columns: 1.45fr 1fr 1fr 1fr; gap: 40px; }
+  }
+
+  .footer-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-blurb {
+    margin-top: 14px;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 22rem;
+  }
+
+  .footer-col-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+  }
+  .footer-list {
+    list-style: none;
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-list a {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 140ms ease;
+  }
+  .footer-list a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  .footer-legal {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer-legal p {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+  .footer-legal .mono-line {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  /* ── Editorial Document Shell (Charter & FAQ pages) ───────────────────── */
+  .doc-hero {
+    padding: 48px 0 40px;
+    background: var(--paper);
+  }
+  @media (min-width: 768px) {
+    .doc-hero { padding: 64px 0 48px; }
+  }
+  .doc-hero h1 {
+    margin-top: 14px;
+    font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .doc-hero h1 .accent { color: var(--accent); }
+  .doc-subtitle {
+    margin-top: 12px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--accent-ink);
+  }
+  .doc-intro {
+    margin-top: 14px;
+    max-width: 40rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .doc-meta {
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.75;
+    color: var(--ink-muted);
+  }
+
+  .jump-bar {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+  }
+  .jump-label {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .jump-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .jump-links a {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+    padding: 6px 12px;
+    text-decoration: none;
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  }
+  .jump-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+  }
+
+  .doc-content {
+    padding: 48px 0 72px;
+    background: var(--paper);
+  }
+  .doc-section {
+    padding-top: 40px;
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+  }
+  .doc-section:first-child {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+  }
+  .doc-section h2 {
+    margin-top: 8px;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.05rem);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .doc-section h3 {
+    margin: 28px 0 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .doc-prose p {
+    font-size: 0.975rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .doc-prose p:last-child { margin-bottom: 0; }
+  .doc-prose strong { color: var(--ink); font-weight: 600; }
+  .doc-prose a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .doc-prose a:hover { color: var(--accent-hover); }
+  .doc-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    background: var(--code-inline-bg);
+    color: var(--code-inline-ink);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+  .doc-prose pre {
+    background: var(--code-surface);
+    color: var(--code-ink);
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 18px 0;
+  }
+  .doc-prose ul, .doc-prose ol {
+    padding-left: 22px;
+    margin-bottom: 16px;
+  }
+  .doc-prose li {
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .doc-prose li strong { color: var(--ink); }
+  .doc-prose blockquote {
+    border-left: 3px solid var(--accent);
+    background: var(--paper-2);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .doc-prose blockquote p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--ink-2);
+    margin-bottom: 8px;
+  }
+  .doc-prose blockquote cite {
+    display: block;
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .callout-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin: 22px 0;
+  }
+  .callout-box p { color: var(--ink-2); margin-bottom: 8px; }
+  .callout-box p:last-child { margin-bottom: 0; }
+
+  .doc-figure {
+    margin: 24px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .doc-figure img { width: 100%; height: auto; display: block; }
+  .doc-figure figcaption {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .principles-list {
+    list-style: none;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .principles-list li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+    margin-bottom: 0 !important;
+  }
+  .principle-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-ink);
+    min-width: 28px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .principle-body strong {
+    display: block;
+    font-size: 0.975rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .principle-body p { margin-bottom: 8px; }
+  .principle-body p:last-child { margin-bottom: 0; }
+
+  .refs-box {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.85;
+    color: var(--ink-muted);
+  }
+  .refs-box strong {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .charter-meta-band {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.85;
+    color: var(--ink-muted);
+  }
+  .charter-meta-band a { color: var(--accent-ink); text-decoration: none; }
+  .charter-meta-band a:hover { text-decoration: underline; }
+
+  /* FAQ Items */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    padding: 22px 24px;
+  }
+  .faq-q {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.38;
+    margin-bottom: 10px;
+  }
+  .faq-a p {
+    font-size: 0.94rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .faq-a p:last-child { margin-bottom: 0; }
+  .faq-a strong { color: var(--ink); }
+  .faq-a a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+  .faq-a code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    background: var(--code-inline-bg);
+    color: var(--code-inline-ink);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+
+  .cta-band {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+    padding: 56px 0;
+    text-align: center;
+  }
+  .cta-band h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .cta-band p {
+    margin: 10px auto 24px;
+    max-width: 34rem;
+    font-size: 0.975rem;
+    color: var(--ink-soft);
+  }
+
 </style>
 </head>
 <body>
 
-<nav>
-  <a href="/" class="nav-logo" id="org-logo-link">
-    <img src="/assets/raia-logo.png" alt="RAIA" class="raia-mark">
-    <span class="logo-text">Estate<span class="logo-accent">Aigents</span><span class="logo-tld">.org</span></span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="/#protocol">Protocol</a></li>
-    <li><a href="/#built-on">Stack</a></li>
-    <li><a href="/#jurisdictions">Jurisdictions</a></li>
-    <li><a href="/charter.html" class="active">Charter</a></li>
-    <li><a href="/faq.html">FAQ</a></li>
-    <li><a href="https://estateaigents.com" target="_blank">Platform →</a></li>
-    <li class="theme-toggle-li" style="display: flex; align-items: center;">
-      <button id="theme-toggle" aria-label="Toggle Theme" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0.5rem; color: var(--mid); transition: color 0.15s; outline: none;">
-        <!-- Moon icon -->
-        <svg id="theme-toggle-dark-icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="width: 1.25rem; height: 1.25rem; display: none;"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-        <!-- Sun icon -->
-        <svg id="theme-toggle-light-icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="width: 1.25rem; height: 1.25rem; display: none;"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-      </button>
-    </li>
-    <li><a href="https://github.com/estateaigents/raia-protocol" target="_blank" class="nav-cta">View on GitHub</a></li>
-  </ul>
-  <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="brand-link" aria-label="EstateAigents.org home">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-mark" role="presentation" focusable="false" aria-hidden="true">
+  <rect width="32" height="32" rx="6" class="mark-bg" />
+  <rect x="12" y="1" width="8" height="4" class="mark-primary" />
+  <rect x="14" y="4" width="4" height="4" class="mark-primary" />
+  <rect x="5" y="7" width="22" height="18" rx="2" class="mark-primary" />
+  <rect x="8" y="25" width="16" height="3" class="mark-base" />
+  <rect x="9" y="11" width="5" height="5" class="mark-eye" />
+  <rect x="18" y="11" width="5" height="5" class="mark-eye" />
+</svg>
+      <span class="wordmark">Estate<span class="wordmark-accent">Aigents</span><span class="wordmark-tld">.org</span></span>
+    </a>
 
-<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-  <ul>
-    <li><a href="/#protocol">Protocol</a></li>
-    <li><a href="/#built-on">Stack</a></li>
-    <li><a href="/#jurisdictions">Jurisdictions</a></li>
-    <li><a href="/charter.html">Charter</a></li>
-    <li><a href="/faq.html">FAQ</a></li>
-    <li><a href="https://estateaigents.com" target="_blank">Platform →</a></li>
-    <li class="mobile-theme-toggle-li" style="border-bottom: 1px solid var(--border); padding: 10px 0; display: flex; align-items: center;">
-      <button id="theme-toggle-mobile" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--black); font-size: 15px; outline: none; padding: 0;">
-        <span>Toggle Mode</span>
-        <!-- Moon icon -->
-        <svg id="theme-toggle-dark-icon-mobile" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="width: 1.15rem; height: 1.15rem; display: none;"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-        <!-- Sun icon -->
-        <svg id="theme-toggle-light-icon-mobile" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="width: 1.15rem; height: 1.15rem; display: none;"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-      </button>
-    </li>
-    <li><a href="https://github.com/estateaigents/raia-protocol" target="_blank" class="mobile-cta">
-      <svg style="width:15px;height:15px;flex-shrink:0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-      View on GitHub
-    </a></li>
-  </ul>
-</div>
+    <div class="header-right">
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/#protocol">Protocol</a></li>
+          <li><a href="/#built-on">Stack</a></li>
+          <li><a href="/#developers">Developers</a></li>
+          <li><a href="/#jurisdictions">Jurisdictions</a></li>
+          <li><a href="/charter.html" aria-current="page">Charter</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </nav>
 
-<!-- Hero -->
-<div class="charter-hero">
-  <div class="hero-badge">Founding Document · April 2026</div>
-  <h1>The RAIA Charter</h1>
-  <div class="charter-hero-subtitle">An Open Standard for Property AI</div>
-  <div class="charter-hero-meta">
-    Published April 2026 · Version 1.0 · estateaigents.org · RAIA™ Protocol<br>
-    Governed by Move Home Organisation CIC · Co. 17202438 · MIT Licensed
-  </div>
-</div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light / dark theme">
+          <svg id="theme-icon-moon" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+          <svg id="theme-icon-sun" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" style="display:none"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"></path></svg>
+        </button>
+        <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
 
-<!-- Jump nav -->
-<div class="jump-nav">
-  <div class="jump-nav-inner">
-    <div class="jump-nav-label">Contents</div>
-    <ul class="jump-nav-links">
-      <li><a href="#preamble">Preamble</a></li>
-      <li><a href="#the-problem">I. The Problem</a></li>
-      <li><a href="#the-response">II. The Response</a></li>
-      <li><a href="#the-principles">III. The Principles</a></li>
-      <li><a href="#historical-context">IV. Historical Context</a></li>
-      <li><a href="#cic-rationale">IV-A. Why a CIC</a></li>
-      <li><a href="#the-invitation">V. The Invitation</a></li>
-      <li><a href="#the-commitment">VI. The Commitment</a></li>
-      <li><a href="#what-we-ask">VII. What We Ask</a></li>
-    </ul>
-  </div>
-</div>
-
-<!-- Charter body -->
-<div class="charter-body">
-
-  <!-- Preamble -->
-  <div class="charter-section" id="preamble">
-    <div class="charter-section-eyebrow">Preamble</div>
-    <h2>Why this exists.</h2>
-    <div class="charter-prose">
-      <p>Property is shelter. Shelter is not a commodity. And yet the infrastructure through which people find homes — portals, platforms, databases — has been built to extract value from the transaction rather than to serve the people in it.</p>
-      <p>This Charter establishes the principles, the governance, and the invitation behind RAIA Protocol — the open standard for AI agents to transact property — and MoveHome.org, its public expression. Together they form a single argument: that the infrastructure of property transactions should be a commons, not a toll road.</p>
-      <p>We publish this now — before the protocol has commercial value — because that is the only moment such a commitment is credible.</p>
+      <div class="mobile-controls">
+        <button type="button" class="icon-btn" id="theme-toggle-mobile" aria-label="Toggle color theme">
+          <svg id="theme-icon-moon-m" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+          <svg id="theme-icon-sun-m" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" style="display:none"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"></path></svg>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M2 5h16M2 10h16M2 15h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Section I -->
-  <div class="charter-section" id="the-problem">
-    <div class="charter-section-eyebrow">Section I</div>
-    <h2>The Problem</h2>
+  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="Site navigation">
+    <div class="drawer-head">
+      <a href="/" class="brand-link">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-mark" role="presentation" focusable="false" aria-hidden="true">
+  <rect width="32" height="32" rx="6" class="mark-bg" />
+  <rect x="12" y="1" width="8" height="4" class="mark-primary" />
+  <rect x="14" y="4" width="4" height="4" class="mark-primary" />
+  <rect x="5" y="7" width="22" height="18" rx="2" class="mark-primary" />
+  <rect x="8" y="25" width="16" height="3" class="mark-base" />
+  <rect x="9" y="11" width="5" height="5" class="mark-eye" />
+  <rect x="18" y="11" width="5" height="5" class="mark-eye" />
+</svg>
+        <span class="wordmark">Estate<span class="wordmark-accent">Aigents</span><span class="wordmark-tld">.org</span></span>
+      </a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-close" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 4l12 12M16 4L4 16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <ul>
+      <li><a href="/#protocol">Protocol</a></li>
+      <li><a href="/#built-on">Stack</a></li>
+      <li><a href="/#developers">Developers</a></li>
+      <li><a href="/#jurisdictions">Jurisdictions</a></li>
+      <li><a href="/charter.html" aria-current="page">Charter</a></li>
+      <li><a href="/faq.html">FAQ</a></li>
+      </ul>
+      <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg drawer-cta">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span>View on GitHub</span>
+      </a>
+    </nav>
+  </dialog>
+</header>
 
-    <div class="charter-prose">
-      <h3>The portal toll — a global phenomenon</h3>
-      <p>In every country where residential property portals operate, the same dynamic plays out.</p>
-      <p>Portals aggregate listings from estate agents, landlords and developers. They charge agents — and increasingly, consumers — for access to that aggregated inventory. The fees compound across every branch, every market, every month.</p>
-      <p>Based on the publicly reported annual revenues of the world's largest listed property portal companies, we can credibly reason that <strong>agents worldwide pay in excess of $10 billion annually to portal platforms</strong> for the right to advertise properties they themselves own or manage.</p>
-      <p>That figure does not include the additional costs agents absorb from CRM systems, listing tools, compliance platforms, and social media management — all of which have grown up around the portal ecosystem and bill accordingly.</p>
-      <p>In 2025–26, a £1.5 billion class action lawsuit was filed at the UK Competition Appeal Tribunal against the UK's largest residential property portal — a matter of public record and the clearest legal articulation yet of what agents and consumers have experienced for years: that portal pricing has become systematically extractive.</p>
-      <p>The UK lawsuit is not an isolated event. It is the visible tip of a structural problem that exists in every market where portals have achieved dominant positions — Australia, the United States, Germany, France, Spain, the UAE, Southeast Asia, and beyond.</p>
-      <p>For the full evidence base and citations, see: <a href="https://github.com/estateaigents/raia-protocol/blob/main/docs/portal-market-research.md" target="_blank">docs/portal-market-research.md</a></p>
+<main>
+  <section class="doc-hero">
+    <div class="wrap-prose">
+      <p class="eyebrow">Founding Document · April 2026 · Version 1.0</p>
+      <h1>The RAiA Charter</h1>
+      <p class="doc-subtitle">An Open Standard for Property AI</p>
+      <p class="doc-meta">
+        Published April 2026 · EstateAigents.org · RAIA™ Protocol<br>
+        Governed by Move Home Organisation CIC · Co. 17202438 · MIT Licensed
+      </p>
+    </div>
+  </section>
 
-      <h3>How the cost reaches tenants and buyers</h3>
-      <p>The portal fee does not stay with the agent. It cannot. It flows through the transaction:</p>
-      <pre>Portal charges agent → agent absorbs into operating costs
+  <nav class="jump-bar" aria-label="Charter sections">
+    <div class="wrap-prose">
+      <p class="jump-label">Contents</p>
+      <ul class="jump-links">
+        <li><a href="#preamble">Preamble</a></li>
+        <li><a href="#the-problem">I. The Problem</a></li>
+        <li><a href="#the-response">II. The Response</a></li>
+        <li><a href="#the-principles">III. The Principles</a></li>
+        <li><a href="#historical-context">IV. Historical Context</a></li>
+        <li><a href="#cic-rationale">IV-A. Why a CIC</a></li>
+        <li><a href="#the-invitation">V. The Invitation</a></li>
+        <li><a href="#the-commitment">VI. The Commitment</a></li>
+        <li><a href="#what-we-ask">VII. What We Ask</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <article class="doc-content">
+    <div class="wrap-prose">
+
+      <section class="doc-section" id="preamble">
+        <p class="eyebrow">Preamble</p>
+        <h2>Why this exists.</h2>
+        <div class="doc-prose">
+          <p>Property is shelter. Shelter is not a commodity. And yet the infrastructure through which people find homes — portals, platforms, databases — has been built to extract value from the transaction rather than to serve the people in it.</p>
+          <p>This Charter establishes the principles, the governance, and the invitation behind RAiA Protocol — the open standard for AI agents to transact property — and MoveHome.org, its public expression. Together they form a single argument: that the infrastructure of property transactions should be a commons, not a toll road.</p>
+          <p>We publish this now — before the protocol has commercial value — because that is the only moment such a commitment is credible.</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="the-problem">
+        <p class="eyebrow">Section I</p>
+        <h2>The Problem</h2>
+        <div class="doc-prose">
+          <h3>The portal toll — a global phenomenon</h3>
+          <p>In every country where residential property portals operate, the same dynamic plays out.</p>
+          <p>Portals aggregate listings from estate agents, landlords and developers. They charge agents — and increasingly, consumers — for access to that aggregated inventory. The fees compound across every branch, every market, every month.</p>
+          <p>Based on the publicly reported annual revenues of the world's largest listed property portal companies, we can credibly reason that <strong>agents worldwide pay in excess of $10 billion annually to portal platforms</strong> for the right to advertise properties they themselves own or manage.</p>
+          <p>That figure does not include the additional costs agents absorb from CRM systems, listing tools, compliance platforms, and social media management — all of which have grown up around the portal ecosystem and bill accordingly.</p>
+          <p>In 2025–26, a £1.5 billion class action lawsuit was filed at the UK Competition Appeal Tribunal against the UK's largest residential property portal — a matter of public record and the clearest legal articulation yet of what agents and consumers have experienced for years: that portal pricing has become systematically extractive.</p>
+          <p>The UK lawsuit is not an isolated event. It is the visible tip of a structural problem that exists in every market where portals have achieved dominant positions — Australia, the United States, Germany, France, Spain, the UAE, Southeast Asia, and beyond.</p>
+          <p>For the full evidence base and citations, see: <a href="https://github.com/estateaigents/raia-protocol/blob/master/docs/portal-market-research.md" target="_blank" rel="noopener noreferrer">docs/portal-market-research.md</a></p>
+
+          <h3>How the cost reaches tenants and buyers</h3>
+          <p>The portal fee does not stay with the agent. It cannot. It flows through the transaction:</p>
+<pre>Portal charges agent → agent absorbs into operating costs
         ↓
 Agent raises management fees to landlord
         ↓
 Landlord factors cost into asking rent or sale price
         ↓
 Tenant pays higher rent. Buyer pays more.</pre>
-      <p>This is not a guarantee or a precise calculation. Markets are complex. But the mechanism is clear: <strong>a cost that enters the transaction at the agent level does not disappear — it propagates upward through the price chain.</strong></p>
-      <p>Remove that cost from the equation and the saving becomes available — to the agent, to the landlord, and ultimately to the tenant or buyer. The market determines what happens to that saving. The protocol removes the cost. What flows from that is a market decision, not a protocol promise.</p>
+          <p>This is not a guarantee or a precise calculation. Markets are complex. But the mechanism is clear: <strong>a cost that enters the transaction at the agent level does not disappear — it propagates upward through the price chain.</strong></p>
+          <p>Remove that cost from the equation and the saving becomes available — to the agent, to the landlord, and ultimately to the tenant or buyer. The market determines what happens to that saving. The protocol removes the cost. What flows from that is a market decision, not a protocol promise.</p>
 
-      <h3>The AI inflection</h3>
-      <p>AI agents are now capable of finding a home, qualifying requirements, checking availability, requesting a viewing, and managing a transaction — without human intervention at each step. This is already happening. It is happening via web scraping, via fragile proprietary integrations, via informal workarounds.</p>
-      <p>The absence of a protocol is not preventing AI property transactions. It is making them slow, unverified, legally exposed — and creating the conditions for a new form of capture: not by portals, but by the AI platforms that will process property transactions at scale if no open standard exists.</p>
-      <p><strong>If the infrastructure layer of property AI is controlled by any single commercial actor, the toll booth moves but does not disappear.</strong></p>
+          <h3>The AI inflection</h3>
+          <p>AI agents are now capable of finding a home, qualifying requirements, checking availability, requesting a viewing, and managing a transaction — without human intervention at each step. This is already happening. It is happening via web scraping, via fragile proprietary integrations, via informal workarounds.</p>
+          <p>The absence of a protocol is not preventing AI property transactions. It is making them slow, unverified, legally exposed — and creating the conditions for a new form of capture: not by portals, but by the AI platforms that will process property transactions at scale if no open standard exists.</p>
+          <p><strong>If the infrastructure layer of property AI is controlled by any single commercial actor, the toll booth moves but does not disappear.</strong></p>
 
-      <h3>The capture risk</h3>
-      <p>The history of the internet is a history of open infrastructure being enclosed.</p>
-      <p>Email began as an open protocol — and was enclosed into surveillance advertising platforms. The web began as an open standard — and search was enclosed into a duopoly. Social connection began as an open idea — and was enclosed into data extraction machines.</p>
-      <p>In every case, the enclosure happened at the infrastructure layer — the protocol, the index, the identity system — before the community recognised what was being lost.</p>
-      <p>Property AI is at that moment now. The protocol layer is being built. The question is whether it is built as a commons or as the next enclosure.</p>
-    </div>
-  </div>
+          <h3>The capture risk</h3>
+          <p>The history of the internet is a history of open infrastructure being enclosed.</p>
+          <p>Email began as an open protocol — and was enclosed into surveillance advertising platforms. The web began as an open standard — and search was enclosed into a duopoly. Social connection began as an open idea — and was enclosed into data extraction machines.</p>
+          <p>In every case, the enclosure happened at the infrastructure layer — the protocol, the index, the identity system — before the community recognised what was being lost.</p>
+          <p>Property AI is at that moment now. The protocol layer is being built. The question is whether it is built as a commons or as the next enclosure.</p>
+        </div>
+      </section>
 
-  <!-- Section II -->
-  <div class="charter-section" id="the-response">
-    <div class="charter-section-eyebrow">Section II</div>
-    <h2>The Response — Two Layers</h2>
-
-    <div class="charter-prose">
-      <h3>RAIA Protocol — the machine layer</h3>
-      <p>RAIA (Real Estate Artificial Intelligence Agent Protocol) is the open standard for AI agents to discover, verify, and transact property — lettings, sales, and management — directly between agents, without a portal in the middle.</p>
-      <p>Built on Google's A2A Protocol (donated to the Linux Foundation) and Anthropic's Model Context Protocol (MCP), RAIA adds the property-specific vocabulary and trust layer that general AI infrastructure does not provide.</p>
-      <pre>Google A2A    →  How agents find and talk to each other
-RAIA Protocol →  What property agents say — property vocabulary and trust
+      <section class="doc-section" id="the-response">
+        <p class="eyebrow">Section II</p>
+        <h2>The Response — Two Layers</h2>
+        <div class="doc-prose">
+          <h3>RAiA Protocol — the machine layer</h3>
+          <p>RAiA (Real Estate Artificial Intelligence Agent Protocol) is the open standard for AI agents to discover, verify, and transact property — lettings, sales, and management — directly between agents, without a portal in the middle.</p>
+          <p>Built on Google's A2A Protocol (donated to the Linux Foundation) and Anthropic's Model Context Protocol (MCP), RAiA adds the property-specific vocabulary and trust layer that general AI infrastructure does not provide.</p>
+<pre>Google A2A    →  How agents find and talk to each other
+RAiA Protocol →  What property agents say — property vocabulary and trust
 Anthropic MCP →  How agents connect to property data tools</pre>
-      <p>Any AI assistant that speaks MCP can query any RAIA-compliant agent's portfolio. Any AI agent that speaks A2A can transact with any other RAIA participant. No portal required. No proprietary integration required. No monthly fee to a listing aggregator required.</p>
-      <p>The protocol is MIT licensed. Anyone can implement it. The schemas, the agent card format, the enquiry lifecycle — all open, all free.</p>
+          <p>Any AI assistant that speaks MCP can query any RAiA-compliant agent's portfolio. Any AI agent that speaks A2A can transact with any other RAiA participant. No portal required. No proprietary integration required. No monthly fee to a listing aggregator required.</p>
+          <p>The protocol is MIT licensed. Anyone can implement it. The schemas, the agent card format, the enquiry lifecycle — all open, all free.</p>
 
-      <h3>MoveHome.org — the human layer</h3>
-      <p>RAIA Protocol enables AI-to-AI property transactions. MoveHome.org is the human face of the same infrastructure.</p>
-      <p>MoveHome.org is a free, not-for-profit property listings portal — for tenants looking for homes, buyers searching for properties, landlords marketing their portfolio, and agents publishing their listings. No listing fees. No lead generation charges. No subscription tiers.</p>
-      <p>Agents who implement RAIA Protocol receive automatic free listings on MoveHome.org. The portal is funded by the community it serves — not by charging agents for access to their own market.</p>
-      <p>Together, RAIA Protocol and MoveHome.org form a complete response to the portal problem:</p>
-      <ul>
-        <li><strong>RAIA</strong> handles AI-to-AI transactions — the future of how property is found</li>
-        <li><strong>MoveHome</strong> handles human search — the present, made free</li>
-      </ul>
+          <h3>MoveHome.org — the human layer</h3>
+          <p>RAiA Protocol enables AI-to-AI property transactions. MoveHome.org is the human face of the same infrastructure.</p>
+          <p>MoveHome.org is a free, not-for-profit property listings portal — for tenants looking for homes, buyers searching for properties, landlords marketing their portfolio, and agents publishing their listings. No listing fees. No lead generation charges. No subscription tiers.</p>
+          <p>Agents who implement RAiA Protocol receive automatic free listings on MoveHome.org. The portal is funded by the community it serves — not by charging agents for access to their own market.</p>
+          <p>Together, RAiA Protocol and MoveHome.org form a complete response to the portal problem:</p>
+          <ul>
+            <li><strong>RAiA</strong> handles AI-to-AI transactions — the future of how property is found</li>
+            <li><strong>MoveHome.org</strong> handles human search — the present, made free</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="doc-section" id="the-principles">
+        <p class="eyebrow">Section III</p>
+        <h2>The Principles</h2>
+        <div class="doc-prose">
+          <ul class="principles-list">
+            <li>
+              <span class="principle-num">01</span>
+              <div class="principle-body">
+                <strong>The protocol is infrastructure, not a product</strong>
+                <p>RAiA Protocol is not a marketplace. It is not a portal. It is infrastructure — like HTTP, like SMTP, like Ethernet — that enables other things to be built on top of it. Infrastructure that works does not charge for its existence.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">02</span>
+              <div class="principle-body">
+                <strong>No single actor controls it</strong>
+                <p>No company, no individual, no government body holds a controlling position in RAiA Protocol governance. This is not a policy preference. It is a structural requirement encoded in the governance of Move Home Organisation CIC, the entity that holds the protocol in trust.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">03</span>
+              <div class="principle-body">
+                <strong>The community it serves governs it</strong>
+                <p>Estate agents, PropTech developers, tenants, buyers, and regulators all have a stake in how property transactions work. All have a seat in how this protocol evolves. Governance is multi-stakeholder by design.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">04</span>
+              <div class="principle-body">
+                <strong>Compliance is local, mechanics are global</strong>
+                <p>Property law is hyperlocal. The protocol's mechanics — how agents find each other, query data, verify identity, and execute transactions — are globally uniform. The compliance layer is locally defined and community-contributed through jurisdictional modules. No jurisdiction is subordinate to any other.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">05</span>
+              <div class="principle-body">
+                <strong>Transparency is non-negotiable</strong>
+                <p>Every governance decision is made in public and logged permanently. No private sessions. No commercial side-agreements that affect the protocol's behaviour.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">06</span>
+              <div class="principle-body">
+                <strong>The end client is always protected</strong>
+                <p>AI agents transacting property on behalf of buyers and tenants never expose end-client identity in protocol messages. Qualification signals are transmitted. Personal data is not. The protocol enforces data minimisation at the schema level.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="doc-section" id="historical-context">
+        <p class="eyebrow">Section IV</p>
+        <h2>The Historical Context</h2>
+        <div class="doc-prose">
+          <p>Every protocol that became infrastructure followed the same path: published openly, adopted freely, governed collectively, and eventually so embedded that no single actor could capture it.</p>
+          <p><strong>SMTP (1982)</strong> — Jon Postel published RFC 821. No company owns email. Every company uses it.</p>
+          <p><strong>HTTP (1991)</strong> — Tim Berners-Lee published the web proposal at CERN. The W3C — a multi-stakeholder body — governs its evolution. No company owns the web.</p>
+          <p><strong>TCP/IP (1974)</strong> — Cerf and Kahn published the protocol. It became the internet.</p>
+          <p><strong>Bitcoin (2008)</strong> — Published without institutional backing. No company owns it. The protocol survives because there is no single point of capture.</p>
+          <p><strong>Linux (1991)</strong> — Torvalds started it. The Linux Foundation governs it. Hundreds of companies contribute. None controls it.</p>
+          <p>In each case, the founding decision — to publish openly, to govern collectively, to refuse enclosure — determined everything that followed.</p>
+
+          <h3>Why previous property protocol attempts failed</h3>
+          <p>Four serious attempts have been made to create open property data standards. All failed for the same structural reasons: designed for one market's legal model, built for portal syndication not agent-to-agent transactions, and governed by bodies with conflicting commercial interests that converged on the lowest common denominator — the status quo.</p>
+          <p>RAiA is not governed by a working group of incumbents. It is governed by a community interest company whose legal structure prevents any single commercial actor from capturing it.</p>
+
+          <h3>Why now</h3>
+          <p>Two things changed between 2024 and 2026 that make this possible for the first time.</p>
+          <p><strong>The transport layer now exists.</strong> Google's A2A Protocol and Anthropic's MCP provide the infrastructure for AI agents to find each other and communicate. RAiA only needs to define what property agents say to each other on top of existing open infrastructure.</p>
+          <p><strong>The demand is real and growing.</strong> AI assistants are already attempting property transactions. The scraping, the workarounds, the bespoke integrations are the market signalling that a standard is needed.</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="cic-rationale">
+        <p class="eyebrow">Section IV-A</p>
+        <h2>Why we structured this as a CIC before the protocol had commercial value</h2>
+        <div class="doc-prose">
+          <p>In May 2026, a federal jury in Oakland dismissed Elon Musk's lawsuit against OpenAI and Sam Altman in under two hours.</p>
+          <p>The case was not decided on the merits. It was dismissed because Musk had waited too long to sue — statute of limitations.</p>
+          <p>Notably, OpenAI's defence was not "we didn't do it."</p>
+          <p>It was: <strong>"You noticed too late."</strong></p>
+          <p>That defence only works when a nonprofit mission is held in place by policy, culture, and the goodwill of whoever happens to be in charge. By the time anyone notices the mission has drifted, the clock has run. The structure has already changed. The legal window is closed.</p>
+          <p>After the verdict, Musk posted on X:</p>
+
+          <blockquote>
+            <p>"The judge &amp; jury never actually ruled on the merits of the case, just on a calendar technicality. There is no question to anyone following the case in detail that Altman &amp; Brockman did in fact enrich themselves by stealing a charity. The only question is WHEN they did it. I will be filing an appeal with the Ninth Circuit, because creating a precedent to loot charities is incredibly destructive to charitable giving in America. OpenAI was founded to benefit all of humanity."</p>
+            <cite>— Elon Musk (@elonmusk), 18 May 2026</cite>
+          </blockquote>
+
+          <figure class="doc-figure">
+            <img src="/assets/ElonVsSam.png" alt="Elon Musk loses court battle against Sam Altman and OpenAI">
+            <figcaption>Elon Musk loses court battle against Sam Altman and OpenAI — May 2026</figcaption>
+          </figure>
+
+          <p>Whether Musk is correct on the merits is not the point. The point is that <strong>"you noticed too late" is a viable legal defence</strong> when governance rests on intent rather than structure.</p>
+          <p>We drew the obvious conclusion.</p>
+
+          <div class="callout-box">
+            <p><strong>RAiA Protocol is a not-for-profit open standard.</strong> It is governed by Move Home Organisation CIC (Co. 17202438, incorporated 6 May 2026) — a UK Community Interest Company. The CIC holds the RAIA trademark in trust for the property industry. Its asset lock is enforced by the CIC Regulator — not by board policy, not by a founding promise, not by goodwill.</p>
+          </div>
+
+          <p>The structural difference from OpenAI:</p>
+          <ul>
+            <li>A CIC cannot transfer assets to members, directors, or any commercial entity — including EstateAigents Ltd</li>
+            <li>The asset lock is permanent and regulated externally</li>
+            <li>It cannot be voted away, restructured around, or eroded gradually while a statute of limitations runs</li>
+            <li>Anyone can check the CIC register at any time — Companies House, Co. 17202438</li>
+          </ul>
+
+          <p><strong>We made this decision in May 2026 — before the RAIA trademark had significant commercial value, before MoveHome.org had launched, before the protocol had paying users.</strong> That is the only moment a commitment of this kind is credible. OpenAI could not have made it in 2024 — the value already existed.</p>
+          <p>EstateAigents Ltd is the founding contributor. It holds one non-controlling board seat. It benefits from free listings on MoveHome.org and a non-exclusive trademark licence. That is the full extent of its position. The protocol does not belong to EstateAigents Ltd. It belongs to the community it serves.</p>
+
+          <div class="refs-box">
+            <strong>References</strong>
+            Musk v. Altman et al., US District Court, Northern District of California (Oakland). Verdict: 18 May 2026. All claims dismissed on statute of limitations grounds. Judge Yvonne Gonzalez Rogers adopted the advisory verdict. Musk filing appeal to Ninth Circuit.<br>
+            Elon Musk (<a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer">@elonmusk</a>) on X, 18 May 2026, 21.4M views.<br>
+            <a href="https://www.reddit.com/r/singularity/comments/1tgung8/elon_musk_loses_court_battle_against_sam_altman/" target="_blank" rel="noopener noreferrer">Reddit discussion (r/singularity), 18 May 2026.</a><br>
+            Move Home Organisation CIC: <a href="https://find-and-update.company-information.service.gov.uk/company/17202438" target="_blank" rel="noopener noreferrer">Companies House Co. 17202438</a><br>
+            RAiA Charter (this document): <a href="https://github.com/estateaigents/raia-protocol/blob/master/CHARTER.md" target="_blank" rel="noopener noreferrer">github.com/estateaigents/raia-protocol</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="the-invitation">
+        <p class="eyebrow">Section V</p>
+        <h2>The Invitation</h2>
+        <div class="doc-prose">
+          <h3>To estate agents &amp; institutional operators</h3>
+          <p>Your data is your most valuable asset. Open protocol infrastructure means your portfolio is accessible to every AI assistant that queries RAiA — without paying a portal for the privilege.</p>
+          <p>MoveHome.org gives your listings a free public presence. RAiA Protocol gives your AI agent a standard interface to every other participating agent. Together they replace portal dependency with an open alternative.</p>
+          <p>Explore agency workflows at <a href="https://estateaigents.com" target="_blank" rel="noopener noreferrer">EstateAigents.com</a>, institutional BTR operations at <a href="https://www.managed.rent" target="_blank" rel="noopener noreferrer">Managed.Rent</a>, and free open listings at <a href="https://movehome.org" target="_blank" rel="noopener noreferrer">MoveHome.org</a>.</p>
+
+          <h3>To PropTech developers</h3>
+          <p>The schemas are open and active. The MCP server is in development. Join the schema working group now.</p>
+          <p>Open an issue at <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer">github.com/estateaigents/raia-protocol</a> with the label <code>schema-working-group</code>.</p>
+
+          <h3>To portal operators</h3>
+          <p>RAiA is not a competitor to your product. It is the transport layer that makes your product interoperable with the AI ecosystem. The portal that implements RAiA first stops being a toll booth and starts being a node.</p>
+          <p>Contact us at <strong>admin@estateaigents.org</strong>.</p>
+
+          <h3>To AI developers</h3>
+          <p>If your assistant speaks MCP, it can query any RAiA-compliant agent's portfolio. The reference MCP server publishes at <code>mcp.estateaigents.com</code> with v1.0 in Q3 2026.</p>
+
+          <h3>To regulators and industry bodies</h3>
+          <p>The protocol's jurisdictional module architecture was designed with regulatory compliance in mind. Every jurisdiction's compliance requirements are encoded in a separate module that plugs into the global core.</p>
+          <p>We are actively seeking input from professional bodies and regulatory authorities in every market where RAiA is being implemented. Contact us at <strong>admin@estateaigents.org</strong>.</p>
+
+          <h3>To the community</h3>
+          <p>Move Home Organisation CIC — the entity that holds the trademark and governs the registry — was incorporated on 6 May 2026 (Co. 17202438). Board seats will be announced here. Governance criteria will be published.</p>
+          <p>If you believe that property infrastructure should be a commons — this is where that belief becomes a structure rather than a sentiment.</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="the-commitment">
+        <p class="eyebrow">Section VI</p>
+        <h2>The Commitment</h2>
+        <div class="doc-prose">
+          <p>We commit to the following, publicly and permanently:</p>
+          <ul class="principles-list">
+            <li>
+              <span class="principle-num">01</span>
+              <div class="principle-body">
+                <p>The protocol will be governed by a multi-stakeholder community foundation. Move Home Organisation CIC holds the trademark. EstateAigents Ltd has one seat on the board — not a controlling seat.</p>
+                <p>Move Home Organisation CIC was incorporated on 6 May 2026 (Co. 17202438, England and Wales).</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">02</span>
+              <div class="principle-body">
+                <p>The RAIA™ trademark will be held by Move Home Organisation CIC in trust for the property industry. It will not be exclusively licensed to any commercial entity.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">03</span>
+              <div class="principle-body">
+                <p>The registry criteria will be published and enforced transparently. Admission will not be at the discretion of any single commercial actor.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">04</span>
+              <div class="principle-body">
+                <p>The core protocol schema will evolve through open community process. No private amendments.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">05</span>
+              <div class="principle-body">
+                <p>If EstateAigents Ltd ceases to exist, the protocol continues. The CIC holds the trademark. The GitHub repo is public. The schemas are MIT licensed.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-num">06</span>
+              <div class="principle-body">
+                <p>MoveHome.org will remain free to list on. No agent listing fees. No consumer access charges. Ever.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="doc-section" id="what-we-ask">
+        <p class="eyebrow">Section VII</p>
+        <h2>What We Ask</h2>
+        <div class="doc-prose">
+          <p>Read the spec. Implement the protocol. Find what it gets wrong. Tell us in a GitHub issue.</p>
+          <p>Join the schema working group. Contribute a jurisdiction module. Express interest in a board seat.</p>
+          <p>This Charter is the beginning of that conversation.</p>
+        </div>
+      </section>
+
+    </div>
+  </article>
+
+  <div class="charter-meta-band">
+    <div class="wrap-prose">
+      RAIA™ is a registered UK trademark (UK00003359082, Classes 36 + 42, registered 2018).<br>
+      Protocol specification MIT licensed.<br>
+      Move Home Organisation CIC — incorporated 6 May 2026 (Co. 17202438).<br>
+      Founding contributor: EstateAigents Ltd.<br>
+      Canonical source: <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer">github.com/estateaigents/raia-protocol</a> · <a href="https://estateaigents.org">EstateAigents.org</a> · <a href="https://movehome.org" target="_blank" rel="noopener noreferrer">MoveHome.org</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="ecosystem-bar">
+    <div class="wrap">
+      <div class="ecosystem-header">
+        <span class="eyebrow">EstateAigents Ecosystem</span>
+        <span class="ecosystem-sub">Four public platforms powered by the open RAiA standard</span>
+      </div>
+      <div class="ecosystem-grid">
+        <a class="eco-card" href="https://estateaigents.com" target="_blank" rel="noopener noreferrer">
+          <div class="eco-card-top">
+            <span class="eco-name">EstateAigents.com</span>
+            <span class="eco-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="eco-desc">Work AI for Estate Agencies</span>
+        </a>
+        <a class="eco-card" href="https://www.managed.rent" target="_blank" rel="noopener noreferrer">
+          <div class="eco-card-top">
+            <span class="eco-name">Managed.Rent</span>
+            <span class="eco-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="eco-desc">Institutional &amp; BTR Platform</span>
+        </a>
+        <a class="eco-card" href="https://movehome.org" target="_blank" rel="noopener noreferrer">
+          <div class="eco-card-top">
+            <span class="eco-name">MoveHome.org</span>
+            <span class="eco-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="eco-desc">Free AI-First Property Portal</span>
+        </a>
+        <a class="eco-card eco-current" href="https://estateaigents.org" aria-current="site">
+          <div class="eco-card-top">
+            <span class="eco-name">EstateAigents.org</span>
+            <span class="eco-pill">Protocol</span>
+          </div>
+          <span class="eco-desc">Open RAiA Protocol (A2A &amp; MCP)</span>
+        </a>
+      </div>
     </div>
   </div>
 
-  <!-- Section III -->
-  <div class="charter-section" id="the-principles">
-    <div class="charter-section-eyebrow">Section III</div>
-    <h2>The Principles</h2>
-
-    <div class="charter-prose">
-      <ul class="principles-list">
-        <li>
-          <span class="principle-num">1.</span>
-          <div class="principle-content">
-            <strong>The protocol is infrastructure, not a product</strong>
-            <p>RAIA Protocol is not a marketplace. It is not a portal. It is infrastructure — like HTTP, like SMTP, like Ethernet — that enables other things to be built on top of it. Infrastructure that works does not charge for its existence.</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">2.</span>
-          <div class="principle-content">
-            <strong>No single actor controls it</strong>
-            <p>No company, no individual, no government body holds a controlling position in RAIA Protocol governance. This is not a policy preference. It is a structural requirement encoded in the governance of Move Home Organisation CIC, the entity that holds the protocol in trust.</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">3.</span>
-          <div class="principle-content">
-            <strong>The community it serves governs it</strong>
-            <p>Estate agents, PropTech developers, tenants, buyers, and regulators all have a stake in how property transactions work. All have a seat in how this protocol evolves. Governance is multi-stakeholder by design.</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">4.</span>
-          <div class="principle-content">
-            <strong>Compliance is local, mechanics are global</strong>
-            <p>Property law is hyperlocal. The protocol's mechanics — how agents find each other, query data, verify identity, and execute transactions — are globally uniform. The compliance layer is locally defined and community-contributed through jurisdictional modules. No jurisdiction is subordinate to any other.</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">5.</span>
-          <div class="principle-content">
-            <strong>Transparency is non-negotiable</strong>
-            <p>Every governance decision is made in public and logged permanently. No private sessions. No commercial side-agreements that affect the protocol's behaviour.</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">6.</span>
-          <div class="principle-content">
-            <strong>The end client is always protected</strong>
-            <p>AI agents transacting property on behalf of buyers and tenants never expose end-client identity in protocol messages. Qualification signals are transmitted. Personal data is not. The protocol enforces data minimisation at the schema level.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Section IV -->
-  <div class="charter-section" id="historical-context">
-    <div class="charter-section-eyebrow">Section IV</div>
-    <h2>The Historical Context</h2>
-
-    <div class="charter-prose">
-      <p>Every protocol that became infrastructure followed the same path: published openly, adopted freely, governed collectively, and eventually so embedded that no single actor could capture it.</p>
-      <p><strong>SMTP (1982)</strong> — Jon Postel published RFC 821. No company owns email. Every company uses it.</p>
-      <p><strong>HTTP (1991)</strong> — Tim Berners-Lee published the web proposal at CERN. The W3C — a multi-stakeholder body — governs its evolution. No company owns the web.</p>
-      <p><strong>TCP/IP (1974)</strong> — Cerf and Kahn published the protocol. It became the internet.</p>
-      <p><strong>Bitcoin (2008)</strong> — Published without institutional backing. No company owns it. The protocol survives because there is no single point of capture.</p>
-      <p><strong>Linux (1991)</strong> — Torvalds started it. The Linux Foundation governs it. Hundreds of companies contribute. None controls it.</p>
-      <p>In each case, the founding decision — to publish openly, to govern collectively, to refuse enclosure — determined everything that followed.</p>
-
-      <h3>Why previous property protocol attempts failed</h3>
-      <p>Four serious attempts have been made to create open property data standards. All failed for the same structural reasons: designed for one market's legal model, built for portal syndication not agent-to-agent transactions, and governed by bodies with conflicting commercial interests that converged on the lowest common denominator — the status quo.</p>
-      <p>RAIA is not governed by a working group of incumbents. It is governed by a community interest company whose legal structure prevents any single commercial actor from capturing it.</p>
-
-      <h3>Why now</h3>
-      <p>Two things changed between 2024 and 2026 that make this possible for the first time.</p>
-      <p><strong>The transport layer now exists.</strong> Google's A2A Protocol and Anthropic's MCP provide the infrastructure for AI agents to find each other and communicate. RAIA only needs to define what property agents say to each other on top of existing open infrastructure.</p>
-      <p><strong>The demand is real and growing.</strong> AI assistants are already attempting property transactions. The scraping, the workarounds, the bespoke integrations are the market signalling that a standard is needed.</p>
-    </div>
-  </div>
-
-  <!-- Section IV-A -->
-  <div class="charter-section" id="cic-rationale">
-    <div class="charter-section-eyebrow">Section IV-A</div>
-    <h2>Why we structured this as a CIC before the protocol had commercial value</h2>
-
-    <div class="charter-prose">
-      <p>In May 2026, a federal jury in Oakland dismissed Elon Musk's lawsuit against OpenAI and Sam Altman in under two hours.</p>
-      <p>The case was not decided on the merits. It was dismissed because Musk had waited too long to sue — statute of limitations.</p>
-      <p>Notably, OpenAI's defence was not "we didn't do it."</p>
-      <p>It was: <strong>"You noticed too late."</strong></p>
-      <p>That defence only works when a nonprofit mission is held in place by policy, culture, and the goodwill of whoever happens to be in charge. By the time anyone notices the mission has drifted, the clock has run. The structure has already changed. The legal window is closed.</p>
-      <p>After the verdict, Musk posted on X:</p>
-
-      <blockquote>
-        <p>"The judge &amp; jury never actually ruled on the merits of the case, just on a calendar technicality. There is no question to anyone following the case in detail that Altman &amp; Brockman did in fact enrich themselves by stealing a charity. The only question is WHEN they did it. I will be filing an appeal with the Ninth Circuit, because creating a precedent to loot charities is incredibly destructive to charitable giving in America. OpenAI was founded to benefit all of humanity."</p>
-        <cite>— Elon Musk (@elonmusk), 18 May 2026</cite>
-      </blockquote>
-
-      <figure style="margin: 28px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
-        <img src="/assets/ElonVsSam.png" alt="Elon Musk loses court battle against Sam Altman and OpenAI" style="width: 100%; display: block;">
-        <figcaption style="font-family: 'DM Mono', monospace; font-size: 12px; color: var(--mid); padding: 10px 16px; background: var(--off-white); border-top: 1px solid var(--border);">Elon Musk loses court battle against Sam Altman and OpenAI — May 2026</figcaption>
-      </figure>
-
-      <p>Whether Musk is correct on the merits is not the point. The point is that <strong>"you noticed too late" is a viable legal defence</strong> when governance rests on intent rather than structure.</p>
-      <p>We drew the obvious conclusion.</p>
-
-      <div class="cic-rationale-callout">
-        <p><strong>RAIA Protocol is a not-for-profit open standard.</strong> It is governed by Move Home Organisation CIC (Co. 17202438, incorporated 6 May 2026) — a UK Community Interest Company. The CIC holds the RAIA trademark in trust for the property industry. Its asset lock is enforced by the CIC Regulator — not by board policy, not by a founding promise, not by goodwill.</p>
+  <div class="wrap footer-main">
+    <div class="footer-cols">
+      <div>
+        <div class="footer-brand-row">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-mark" role="presentation" focusable="false" aria-hidden="true">
+  <rect width="32" height="32" rx="6" class="mark-bg" />
+  <rect x="12" y="1" width="8" height="4" class="mark-primary" />
+  <rect x="14" y="4" width="4" height="4" class="mark-primary" />
+  <rect x="5" y="7" width="22" height="18" rx="2" class="mark-primary" />
+  <rect x="8" y="25" width="16" height="3" class="mark-base" />
+  <rect x="9" y="11" width="5" height="5" class="mark-eye" />
+  <rect x="18" y="11" width="5" height="5" class="mark-eye" />
+</svg>
+          <span class="wordmark">Estate<span class="wordmark-accent">Aigents</span><span class="wordmark-tld">.org</span></span>
+        </div>
+        <p class="footer-blurb">
+          The open protocol for property AI. Built on Google A2A and Anthropic MCP. Governed in trust by Move Home Organisation CIC.
+        </p>
       </div>
 
-      <p>The structural difference from OpenAI:</p>
-      <ul>
-        <li>A CIC cannot transfer assets to members, directors, or any commercial entity — including EstateAigents Ltd</li>
-        <li>The asset lock is permanent and regulated externally</li>
-        <li>It cannot be voted away, restructured around, or eroded gradually while a statute of limitations runs</li>
-        <li>Anyone can check the CIC register at any time — Companies House, Co. 17202438</li>
-      </ul>
+      <nav aria-label="Protocol">
+        <p class="footer-col-title">Protocol</p>
+        <ul class="footer-list">
+          <li><a href="/">Overview</a></li>
+          <li><a href="https://github.com/estateaigents/raia-protocol/blob/master/SPEC.md" target="_blank" rel="noopener noreferrer">Specification (SPEC.md)</a></li>
+          <li><a href="https://github.com/estateaigents/raia-protocol/blob/master/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Architecture</a></li>
+          <li><a href="/charter.html">RAiA Charter</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </nav>
 
-      <p><strong>We made this decision in May 2026 — before the RAIA trademark had significant commercial value, before MoveHome.org had launched, before the protocol had paying users.</strong> That is the only moment a commitment of this kind is credible. OpenAI could not have made it in 2024 — the value already existed.</p>
-      <p>EstateAigents Ltd is the founding contributor. It holds one non-controlling board seat. It benefits from free listings on MoveHome.org and a non-exclusive trademark licence. That is the full extent of its position. The protocol does not belong to EstateAigents Ltd. It belongs to the community it serves.</p>
+      <nav aria-label="Discovery">
+        <p class="footer-col-title">Discovery &amp; Schemas</p>
+        <ul class="footer-list">
+          <li><a href="/.well-known/raia.json">/.well-known/raia.json</a></li>
+          <li><a href="https://github.com/estateaigents/raia-protocol/blob/master/glossary.yaml" target="_blank" rel="noopener noreferrer">glossary.yaml (SSOT)</a></li>
+          <li><a href="https://github.com/estateaigents/raia-protocol/tree/master/schemas" target="_blank" rel="noopener noreferrer">JSON Schemas</a></li>
+          <li><a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+        </ul>
+      </nav>
 
-      <div class="charter-refs">
-        <strong>References</strong>
-        Musk v. Altman et al., US District Court, Northern District of California (Oakland). Verdict: 18 May 2026. All claims dismissed on statute of limitations grounds. Judge Yvonne Gonzalez Rogers adopted the advisory verdict. Musk filing appeal to Ninth Circuit.<br>
-        Elon Musk (<a href="https://x.com/elonmusk" target="_blank">@elonmusk</a>) on X, 18 May 2026, 21.4M views.<br>
-        <a href="https://www.reddit.com/r/singularity/comments/1tgung8/elon_musk_loses_court_battle_against_sam_altman/" target="_blank">Reddit discussion (r/singularity), 18 May 2026.</a><br>
-        Move Home Organisation CIC: <a href="https://find-and-update.company-information.service.gov.uk/company/17202438" target="_blank">Companies House Co. 17202438</a><br>
-        RAIA Charter (this document): <a href="https://github.com/estateaigents/raia-protocol/blob/main/CHARTER.md" target="_blank">github.com/estateaigents/raia-protocol</a>
-      </div>
+      <nav aria-label="Governance">
+        <p class="footer-col-title">Governance</p>
+        <ul class="footer-list">
+          <li><a href="https://github.com/estateaigents/raia-protocol/blob/master/GOVERNANCE.md" target="_blank" rel="noopener noreferrer">GOVERNANCE.md</a></li>
+          <li><a href="https://github.com/estateaigents/raia-protocol/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+          <li><a href="https://find-and-update.company-information.service.gov.uk/company/17202438" target="_blank" rel="noopener noreferrer">Companies House · Co. 17202438</a></li>
+          <li><a href="mailto:protocol@estateaigents.org">protocol@estateaigents.org</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-legal">
+      <p>
+        RAIA™ is a registered UK trademark (UK00003359082, Classes 36 &amp; 42, registered 2018), held in trust for the property industry by Move Home Organisation CIC (Company No. 17202438, incorporated 6 May 2026 in England &amp; Wales).
+      </p>
+      <p class="mono-line">
+        © 2026 EstateAigents.org · Protocol specification MIT licensed · Canonical source: github.com/estateaigents/raia-protocol
+      </p>
     </div>
   </div>
-
-  <!-- Section V -->
-  <div class="charter-section" id="the-invitation">
-    <div class="charter-section-eyebrow">Section V</div>
-    <h2>The Invitation</h2>
-
-    <div class="charter-prose">
-      <h3>To estate agents</h3>
-      <p>Your data is your most valuable asset. Open protocol infrastructure means your portfolio is accessible to every AI assistant that queries RAIA — without paying a portal for the privilege.</p>
-      <p>MoveHome.org gives your listings a free public presence. RAIA Protocol gives your AI agent a standard interface to every other participating agent. Together they replace the portal dependency with an open alternative.</p>
-      <p>Join the waitlist at <strong>estateaigents.com</strong>. List for free at <strong>movehome.org</strong> (launching 2026).</p>
-
-      <h3>To PropTech developers</h3>
-      <p>The schemas are in development. The MCP server is being built. Join the schema working group now.</p>
-      <p>Open an issue at <a href="https://github.com/estateaigents/raia-protocol" target="_blank">github.com/estateaigents/raia-protocol</a> with the label <code style="font-family:'DM Mono',monospace;font-size:13px;background:var(--code-bg);padding:2px 6px;border-radius:4px;">schema-working-group</code>.</p>
-
-      <h3>To portal operators</h3>
-      <p>RAIA is not a competitor to your product. It is the transport layer that makes your product interoperable with the AI ecosystem. The portal that implements RAIA first stops being a toll booth and starts being a node.</p>
-      <p>Contact us at <strong>admin@estateaigents.org</strong>.</p>
-
-      <h3>To AI developers</h3>
-      <p>If your assistant speaks MCP, it can query any RAIA-compliant agent's portfolio. The reference MCP server publishes at <code style="font-family:'DM Mono',monospace;font-size:13px;background:var(--code-bg);padding:2px 6px;border-radius:4px;">mcp.estateaigents.com</code> with v1.0 in Q3 2026.</p>
-
-      <h3>To regulators and industry bodies</h3>
-      <p>The protocol's jurisdictional module architecture was designed with regulatory compliance in mind. Every jurisdiction's compliance requirements are encoded in a separate module that plugs into the global core.</p>
-      <p>We are actively seeking input from professional bodies and regulatory authorities in every market where RAIA is being implemented. Contact us at <strong>admin@estateaigents.org</strong>.</p>
-
-      <h3>To the community</h3>
-      <p>Move Home Organisation CIC — the entity that holds the trademark and governs the registry — was incorporated on 6 May 2026 (Co. 17202438). Board seats will be announced here. Governance criteria will be published.</p>
-      <p>If you believe that property infrastructure should be a commons — this is where that belief becomes a structure rather than a sentiment.</p>
-    </div>
-  </div>
-
-  <!-- Section VI -->
-  <div class="charter-section" id="the-commitment">
-    <div class="charter-section-eyebrow">Section VI</div>
-    <h2>The Commitment</h2>
-
-    <div class="charter-prose">
-      <p>We commit to the following, publicly and permanently:</p>
-
-      <ul class="principles-list">
-        <li>
-          <span class="principle-num">1.</span>
-          <div class="principle-content">
-            <p>The protocol will be governed by a multi-stakeholder community foundation. Move Home Organisation CIC holds the trademark. EstateAigents Ltd has one seat on the board — not a controlling seat.</p>
-            <p>Move Home Organisation CIC was incorporated on 6 May 2026 (Co. 17202438, England and Wales).</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">2.</span>
-          <div class="principle-content">
-            <p>The RAIA™ trademark will be held by Move Home Organisation CIC in trust for the property industry. It will not be exclusively licensed to any commercial entity.</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">3.</span>
-          <div class="principle-content">
-            <p>The registry criteria will be published and enforced transparently. Admission will not be at the discretion of any single commercial actor.</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">4.</span>
-          <div class="principle-content">
-            <p>The core protocol schema will evolve through open community process. No private amendments.</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">5.</span>
-          <div class="principle-content">
-            <p>If EstateAigents Ltd ceases to exist, the protocol continues. The CIC holds the trademark. The GitHub repo is public. The schemas are MIT licensed.</p>
-          </div>
-        </li>
-        <li>
-          <span class="principle-num">6.</span>
-          <div class="principle-content">
-            <p>MoveHome.org will remain free to list on. No agent listing fees. No consumer access charges. Ever.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Section VII -->
-  <div class="charter-section" id="what-we-ask">
-    <div class="charter-section-eyebrow">Section VII</div>
-    <h2>What We Ask</h2>
-
-    <div class="charter-prose">
-      <p>Read the spec. Implement the protocol. Find what it gets wrong. Tell us in a GitHub issue.</p>
-      <p>Join the schema working group. Contribute a jurisdiction module. Express interest in a board seat.</p>
-      <p>This Charter is the beginning of that conversation.</p>
-    </div>
-  </div>
-
-</div>
-
-<!-- Charter meta bar -->
-<div class="charter-footer-meta">
-  RAIA™ is a registered UK trademark (UK00003359082, Classes 36 + 42, registered 2018).<br>
-  Protocol specification MIT licensed.<br>
-  Move Home Organisation CIC — incorporated 6 May 2026 (Co. 17202438).<br>
-  Founding contributor: EstateAigents Ltd.<br>
-  Canonical source: <a href="https://github.com/estateaigents/raia-protocol" target="_blank" style="color:var(--accent);">github.com/estateaigents/raia-protocol</a> · <a href="https://estateaigents.org" style="color:var(--accent);">estateaigents.org</a> · <a href="https://movehome.org" style="color:var(--accent);">movehome.org</a>
-</div>
-
-<div style="border-top: 1px solid var(--border);"></div>
-<footer>
-  <div class="footer-left">
-    RAIA™ · <span style="color:var(--accent);font-weight:500;">estateaigents.org</span> · © 2026 <a href="https://estateaigents.com">EstateAigents Ltd</a><br>
-    Protocol specification MIT licensed · <a href="https://github.com/estateaigents/raia-protocol/blob/main/LICENSE">License</a> · <a href="https://github.com/estateaigents/raia-protocol/blob/main/GOVERNANCE.md">Governance</a><br>
-    Canonical source: github.com/estateaigents/raia-protocol
-  </div>
-  <ul class="footer-links">
-    <li><a href="https://github.com/estateaigents/raia-protocol">GitHub</a></li>
-    <li><a href="https://github.com/estateaigents/raia-protocol/blob/main/SPEC.md">Spec</a></li>
-    <li><a href="/charter.html">Charter</a></li>
-    <li><a href="/faq.html">FAQ</a></li>
-    <li><a href="https://estateaigents.com">Platform</a></li>
-    <li><a href="mailto:protocol@estateaigents.org">Contact</a></li>
-  </ul>
 </footer>
 
-
 <script>
-(function() {
-  var btn = document.getElementById('nav-hamburger');
-  var menu = document.getElementById('mobile-menu');
-  if (!btn || !menu) return;
-  btn.addEventListener('click', function() {
-    var open = menu.classList.toggle('open');
-    btn.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open);
-    menu.setAttribute('aria-hidden', !open);
-  });
-  menu.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() {
-      menu.classList.remove('open');
-      btn.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-      menu.setAttribute('aria-hidden', 'true');
-    });
-  });
-})();
-</script>
+  (function () {
+    /* Mobile <dialog> drawer */
+    var drawer = document.getElementById('mobile-drawer');
+    var openBtn = document.getElementById('mobile-menu-open');
+    var closeBtn = document.getElementById('mobile-menu-close');
+    if (drawer && openBtn) {
+      openBtn.addEventListener('click', function () {
+        if (typeof drawer.showModal === 'function') drawer.showModal();
+        else drawer.setAttribute('open', '');
+      });
+    }
+    if (drawer && closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        if (typeof drawer.close === 'function') drawer.close();
+        else drawer.removeAttribute('open');
+      });
+    }
+    if (drawer) {
+      drawer.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          if (typeof drawer.close === 'function') drawer.close();
+          else drawer.removeAttribute('open');
+        });
+      });
+    }
 
-<script>
-  (function() {
-    var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-    var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-    var themeToggleBtn = document.getElementById('theme-toggle');
+    /* Light / Dark developer theme toggle */
+    var moonD = document.getElementById('theme-icon-moon');
+    var sunD = document.getElementById('theme-icon-sun');
+    var moonM = document.getElementById('theme-icon-moon-m');
+    var sunM = document.getElementById('theme-icon-sun-m');
+    var btnD = document.getElementById('theme-toggle');
+    var btnM = document.getElementById('theme-toggle-mobile');
 
-    var themeToggleDarkIconMobile = document.getElementById('theme-toggle-dark-icon-mobile');
-    var themeToggleLightIconMobile = document.getElementById('theme-toggle-light-icon-mobile');
-    var themeToggleBtnMobile = document.getElementById('theme-toggle-mobile');
-
-    function updateIcons() {
+    function syncThemeIcons() {
       var isDark = document.documentElement.classList.contains('dark');
-      if (isDark) {
-        if (themeToggleDarkIcon) themeToggleDarkIcon.style.display = 'none';
-        if (themeToggleLightIcon) themeToggleLightIcon.style.display = 'block';
-        if (themeToggleDarkIconMobile) themeToggleDarkIconMobile.style.display = 'none';
-        if (themeToggleLightIconMobile) themeToggleLightIconMobile.style.display = 'block';
-      } else {
-        if (themeToggleDarkIcon) themeToggleDarkIcon.style.display = 'block';
-        if (themeToggleLightIcon) themeToggleLightIcon.style.display = 'none';
-        if (themeToggleDarkIconMobile) themeToggleDarkIconMobile.style.display = 'block';
-        if (themeToggleLightIconMobile) themeToggleLightIconMobile.style.display = 'none';
-      }
+      if (moonD) moonD.style.display = isDark ? 'none' : 'block';
+      if (sunD) sunD.style.display = isDark ? 'block' : 'none';
+      if (moonM) moonM.style.display = isDark ? 'none' : 'block';
+      if (sunM) sunM.style.display = isDark ? 'block' : 'none';
     }
 
     function toggleTheme() {
-      var currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-      var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      
-      document.documentElement.className = newTheme;
-      localStorage.setItem('theme', newTheme);
-      updateIcons();
+      var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      document.documentElement.className = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeIcons();
     }
 
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', toggleTheme);
-    }
-    if (themeToggleBtnMobile) {
-      themeToggleBtnMobile.addEventListener('click', toggleTheme);
-    }
-
-    // Set initial icon states
-    updateIcons();
+    if (btnD) btnD.addEventListener('click', toggleTheme);
+    if (btnM) btnM.addEventListener('click', toggleTheme);
+    syncThemeIcons();
   })();
 </script>
 <script src="/assets/protocol-chat.js" defer></script>
