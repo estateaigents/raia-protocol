@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+    document.documentElement.className = theme;
+  })();
+</script>
+<title>First-Principles Build vs Buy — The Automaker Architecture · EstateAigents.org</title>
+<link rel="canonical" href="https://estateaigents.org/build-vs-buy">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<meta name="description" content="How EstateAigents and RAiA Protocol apply first-principles Build vs Buy using the generic automaker architecture: adopt open protocols (MCP + A2A), fork proven open-source chassis foundations, and build &amp; own proprietary property ontology, compliance playbooks, 4-Lane privacy router, and L3-1 verification gates.">
+<meta property="og:title" content="First-Principles Build vs Buy — The Automaker Architecture · EstateAigents.org">
+<meta property="og:description" content="Built on open MCP &amp; A2A standards, never a walled garden. Adopt open roads, fork a proven open-source chassis, and build &amp; own the proprietary powertrain, safety brakes &amp; operating system.">
+<meta property="og:image" content="https://estateaigents.org/assets/media/automaker-build-vs-buy-poster.png">
+<meta property="og:url" content="https://estateaigents.org/build-vs-buy">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="First-Principles Build vs Buy — EstateAigents.org">
+<meta name="twitter:description" content="Adopt open standards (MCP + A2A), fork proven open-source chassis foundations, build &amp; own proprietary property ontology, compliance brakes &amp; O/S.">
+<meta name="twitter:image" content="https://estateaigents.org/assets/media/automaker-build-vs-buy-poster.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "First-Principles Build vs Buy — The Generic Automaker Architecture",
+  "description": "Canonical 3-layer Build vs Buy architecture for EstateAigents and RAiA Protocol: Layer 1 Open Roads (MCP + A2A), Layer 2 Proven Open-Source Chassis (Nous Hermes fork, OpenCode, open-weight local models on EVO-X2), Layer 3 Proprietary Powertrain, Safety Brakes & O/S (RAiA Protocol ontology, SJT compliance playbooks, 4-Lane Mechanical Privacy/IP Router, L3-1 live verification gates).",
+  "url": "https://estateaigents.org/build-vs-buy",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Move Home Organisation CIC",
+    "url": "https://estateaigents.org"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root,
+  html.light {
+    --paper: #FFFFFF;
+    --paper-2: #F6F6F6;
+    --paper-3: #EEEEEE;
+    --header-bg: rgba(255, 255, 255, 0.92);
+
+    --ink: #0A0A0A;
+    --ink-2: #1A1A1A;
+    --ink-3: #333333;
+    --ink-soft: #545454;
+    --ink-muted: #737373;
+
+    --line: #E5E5E5;
+    --line-strong: #0A0A0A;
+
+    --accent: #0891B2;
+    --accent-hover: #0E7490;
+    --accent-bright: #06B6D4;
+    --accent-soft: #ECFEFF;
+    --accent-border: #A5F3FC;
+    --accent-ink: #0E7490;
+
+    --emerald: #059669;
+    --emerald-soft: #ECFDF5;
+    --emerald-border: #A7F3D0;
+    --emerald-ink: #047857;
+
+    --indigo: #4F46E5;
+    --indigo-soft: #EEF2FF;
+    --indigo-border: #C7D2FE;
+    --indigo-ink: #4338CA;
+
+    --cta-bg: #0A0A0A;
+    --cta-hover: #262626;
+    --cta-ink: #FFFFFF;
+
+    --code-surface: #0D1117;
+    --code-border: #1F2937;
+    --code-ink: #E6EDF3;
+    --code-inline-bg: #F1F5F9;
+    --code-inline-ink: #0F172A;
+
+    --mark-bg: #FFFFFF;
+    --mark-primary: #0891B2;
+    --mark-base: #0E7490;
+    --mark-eye: #FFFFFF;
+
+    --font-brand: 'Kanit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Kanit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    --container-wide: 78rem;
+    --container-prose: 62rem;
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+  }
+
+  html.dark {
+    --paper: #0B0F1A;
+    --paper-2: #111827;
+    --paper-3: #172033;
+    --header-bg: rgba(11, 15, 26, 0.92);
+
+    --ink: #F8FAFC;
+    --ink-2: #E2E8F0;
+    --ink-3: #CBD5E1;
+    --ink-soft: #94A3B8;
+    --ink-muted: #64748B;
+
+    --line: #1E293B;
+    --line-strong: #38BDF8;
+
+    --accent: #06B6D4;
+    --accent-hover: #22D3EE;
+    --accent-bright: #22D3EE;
+    --accent-soft: rgba(6, 182, 212, 0.14);
+    --accent-border: rgba(6, 182, 212, 0.35);
+    --accent-ink: #22D3EE;
+
+    --emerald: #34D399;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --emerald-border: rgba(52, 211, 153, 0.38);
+    --emerald-ink: #6EE7B7;
+
+    --indigo: #818CF8;
+    --indigo-soft: rgba(129, 140, 248, 0.14);
+    --indigo-border: rgba(129, 140, 248, 0.38);
+    --indigo-ink: #C7D2FE;
+
+    --cta-bg: #06B6D4;
+    --cta-hover: #22D3EE;
+    --cta-ink: #04121A;
+
+    --code-surface: #070B14;
+    --code-border: #1E293B;
+    --code-ink: #E6EDF3;
+    --code-inline-bg: #1E293B;
+    --code-inline-ink: #E2E8F0;
+
+    --mark-bg: #0B0F1A;
+    --mark-primary: #06B6D4;
+    --mark-base: #0891B2;
+    --mark-eye: #0B0F1A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: clip; }
+  html { font-family: var(--font-sans); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html.light { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  h3, h4 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+  a { color: inherit; }
+  img, svg { max-width: 100%; display: block; }
+  section[id], div[id] { scroll-margin-top: 5.5rem; }
+
+  .wrap { width: 100%; max-width: var(--container-wide); margin: 0 auto; padding: 0 20px; }
+  .wrap-prose { width: 100%; max-width: var(--container-prose); margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) {
+    .wrap, .wrap-prose { padding: 0 24px; }
+  }
+  .icon-sm { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }
+  .mark-bg { fill: var(--mark-bg); }
+  .mark-primary { fill: var(--mark-primary); }
+  .mark-base { fill: var(--mark-base); }
+  .mark-eye { fill: var(--mark-eye); }
+  .wordmark { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: var(--font-brand); font-weight: 700; font-size: 1.3rem; line-height: 1; letter-spacing: -0.02em; }
+  .wordmark-accent { color: var(--accent); }
+  .wordmark-tld { color: var(--ink-muted); font-weight: 600; font-size: 0.92em; }
+  .header-right { display: flex; align-items: center; gap: 20px; }
+  .desktop-nav { display: none; }
+  @media (min-width: 1024px) { .desktop-nav { display: block; } }
+  .desktop-nav ul { list-style: none; display: flex; align-items: center; gap: 22px; }
+  .desktop-nav a { font-size: 0.875rem; font-weight: 500; color: var(--ink-soft); text-decoration: none; transition: color 140ms ease; white-space: nowrap; }
+  .desktop-nav a:hover, .desktop-nav a[aria-current="page"] { color: var(--ink); }
+  .desktop-nav a[aria-current="page"] { font-weight: 600; color: var(--accent-ink); }
+  .header-actions { display: none; align-items: center; gap: 10px; }
+  @media (min-width: 1024px) { .header-actions { display: inline-flex; } }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink-soft); cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .mobile-controls { display: inline-flex; align-items: center; gap: 8px; }
+  @media (min-width: 1024px) { .mobile-controls { display: none; } }
+  .mobile-menu-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
+  }
+  dialog.mobile-drawer {
+    margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: none;
+    border: 0; padding: 0; background: var(--paper); color: var(--ink);
+  }
+  dialog.mobile-drawer::backdrop { background: rgba(10, 10, 10, 0.7); }
+  .drawer-head { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--line); }
+  .drawer-nav { padding: 8px 20px 28px; }
+  .drawer-nav ul { list-style: none; display: flex; flex-direction: column; }
+  .drawer-nav li a { display: flex; align-items: center; min-height: 54px; border-bottom: 1px solid var(--line); font-size: 1rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .drawer-nav li a[aria-current="page"] { color: var(--accent-ink); font-weight: 600; }
+  .drawer-cta { margin-top: 20px; width: 100%; justify-content: center; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 0 18px; border-radius: var(--radius-sm);
+    font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  }
+  .btn-lg { min-height: 46px; padding: 0 22px; font-size: 0.9375rem; }
+  .btn-primary { background: var(--cta-bg); color: var(--cta-ink); }
+  .btn-primary:hover { background: var(--cta-hover); }
+  .btn-secondary { background: var(--paper); color: var(--ink); border-color: var(--line); }
+  .btn-secondary:hover { border-color: var(--line-strong); }
+  .btn-accent { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent-border); }
+
+  /* Hero & Bands */
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-ink);
+  }
+  .doc-hero { padding: 52px 0 44px; background: var(--paper); }
+  @media (min-width: 768px) { .doc-hero { padding: 68px 0 52px; } }
+  .doc-hero h1 {
+    margin-top: 12px;
+    font-size: clamp(2.15rem, 1.45rem + 2.2vw, 3.35rem);
+    line-height: 1.06; letter-spacing: -0.025em;
+  }
+  .doc-hero h1 .accent { color: var(--accent); }
+  .doc-subtitle { margin-top: 14px; font-size: 1.15rem; font-weight: 600; color: var(--accent-ink); }
+  .doc-intro { margin-top: 14px; max-width: 48rem; font-size: 1.05rem; line-height: 1.68; color: var(--ink-soft); }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .hero-pill {
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--paper-2); color: var(--ink-2);
+  }
+  .hero-pill.ok { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-ink); }
+  .hero-pill.cyan { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-ink); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+  .jump-bar {
+    background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0;
+  }
+  .jump-links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump-links a {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft);
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-xs);
+    padding: 6px 12px; text-decoration: none;
+  }
+  .jump-links a:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+
+  .band { padding: 52px 0; background: var(--paper); }
+  .band-raised { background: var(--paper-2); }
+  .band + .band { border-top: 1px solid var(--line); }
+  .band h2 { margin-top: 8px; font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.25rem); line-height: 1.14; margin-bottom: 12px; }
+  .band-lead { font-size: 1rem; color: var(--ink-soft); max-width: 48rem; margin-bottom: 24px; line-height: 1.68; }
+
+  /* Neon Video Player */
+  .bvb-player-card {
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: var(--paper); overflow: hidden;
+    box-shadow: 0 12px 32px rgba(10, 10, 10, 0.06);
+  }
+  .bvb-player-head {
+    padding: 16px 20px; border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--paper-2);
+  }
+  .bvb-mode-group { display: inline-flex; gap: 6px; }
+  .bvb-mode-btn {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+    padding: 6px 12px; border-radius: var(--radius-xs);
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink-soft); cursor: pointer;
+  }
+  .bvb-mode-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+  .bvb-stage { position: relative; background: #050a14; }
+  .bvb-stage video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #050a14; }
+  .bvb-audio-stage { padding: 24px 20px; background: #070d19; color: #f8fafc; }
+  .bvb-audio-stage audio { width: 100%; margin-top: 10px; }
+  .bvb-hidden { display: none !important; }
+  .bvb-chapters {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px;
+    padding: 16px 20px; border-top: 1px solid var(--line); background: var(--paper-2);
+  }
+  .bvb-ch {
+    text-align: left; padding: 10px 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+  }
+  .bvb-ch:hover { border-color: var(--accent); }
+  .bvb-ch.active { border-color: var(--accent); background: var(--accent-soft); }
+  .bvb-ch-num { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; color: var(--accent-ink); }
+  .bvb-ch-title { font-size: 0.78rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+
+  /* 3-Layer Cards */
+  .layer-stack { display: flex; flex-direction: column; gap: 18px; }
+  .layer-card {
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: var(--paper); padding: 26px 28px; position: relative;
+  }
+  .layer-card.l3 { border-left: 5px solid var(--emerald); }
+  .layer-card.l2 { border-left: 5px solid var(--indigo); }
+  .layer-card.l1 { border-left: 5px solid var(--accent); }
+  .layer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .layer-badge {
+    font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .l3 .layer-badge { background: var(--emerald-soft); color: var(--emerald-ink); border: 1px solid var(--emerald-border); }
+  .l2 .layer-badge { background: var(--indigo-soft); color: var(--indigo-ink); border: 1px solid var(--indigo-border); }
+  .l1 .layer-badge { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent-border); }
+  .layer-card h3 { font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 8px; }
+  .layer-analogy { font-size: 0.98rem; color: var(--ink-soft); margin-bottom: 16px; line-height: 1.65; }
+  .layer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .layer-item {
+    padding: 14px 16px; border-radius: var(--radius-md);
+    border: 1px solid var(--line); background: var(--paper-2);
+  }
+  .layer-item strong { display: block; font-size: 0.92rem; color: var(--ink); margin-bottom: 4px; }
+  .layer-item p { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.5; }
+
+  /* Proof & Cross-Ecosystem Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .kpi-card {
+    padding: 20px; border-radius: var(--radius-md);
+    border: 1px solid var(--line); background: var(--paper);
+  }
+  .kpi-k { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+  .kpi-v { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--ink); margin: 6px 0 4px; line-height: 1.05; }
+  .kpi-v.emerald { color: var(--emerald); }
+  .kpi-v.cyan { color: var(--accent); }
+  .kpi-s { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.48; }
+
+  .brand-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); }
+  table.brand-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.brand-table th {
+    text-align: left; padding: 12px 16px; background: var(--paper-2);
+    font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--ink-muted); border-bottom: 1px solid var(--line);
+  }
+  table.brand-table td { padding: 13px 16px; border-top: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; }
+  table.brand-table td strong { color: var(--ink); }
+  table.brand-table a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+
+  /* Footer (Unified 4-Site Ecosystem Shell) */
+  .site-footer { border-top: 1px solid var(--line); background: var(--paper); }
+  .ecosystem-bar { border-bottom: 1px solid var(--line); background: var(--paper-2); padding: 36px 0; }
+  .ecosystem-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 18px; }
+  .ecosystem-sub { font-size: 0.8125rem; color: var(--ink-muted); }
+  .ecosystem-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .ecosystem-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ecosystem-grid { grid-template-columns: repeat(4, 1fr); } }
+  .eco-card {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    padding: 16px 18px; border-radius: var(--radius-md); border: 1px solid var(--line);
+    background: var(--paper); text-decoration: none;
+  }
+  .eco-card:hover { border-color: var(--line-strong); }
+  .eco-card.eco-current { border-color: var(--accent); box-shadow: inset 0 2px 0 0 var(--accent); }
+  .eco-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .eco-name { font-family: var(--font-brand); font-size: 1rem; font-weight: 700; color: var(--ink); }
+  .eco-arrow { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted); }
+  .eco-pill {
+    font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; padding: 2px 7px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent-border);
+  }
+  .eco-desc { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-soft); }
+  .footer-main { padding: 48px 0 40px; }
+  .footer-cols { display: grid; grid-template-columns: 1fr; gap: 32px; }
+  @media (min-width: 640px) { .footer-cols { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .footer-cols { grid-template-columns: 1.45fr 1fr 1fr 1fr; gap: 40px; } }
+  .footer-brand-row { display: flex; align-items: center; gap: 10px; }
+  .footer-blurb { margin-top: 14px; font-size: 0.875rem; line-height: 1.6; color: var(--ink-soft); max-width: 22rem; }
+  .footer-col-title { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); }
+  .footer-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .footer-list a { font-size: 0.875rem; color: var(--ink-soft); text-decoration: none; }
+  .footer-list a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .footer-legal { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .footer-legal p { font-size: 0.78rem; line-height: 1.6; color: var(--ink-muted); }
+  .footer-legal .mono-line { font-family: var(--font-mono); font-size: 0.74rem; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="brand-link">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-mark" role="presentation" focusable="false" aria-hidden="true">
+        <rect width="32" height="32" rx="6" class="mark-bg" />
+        <rect x="12" y="1" width="8" height="4" class="mark-primary" />
+        <rect x="14" y="4" width="4" height="4" class="mark-primary" />
+        <rect x="5" y="7" width="22" height="18" rx="2" class="mark-primary" />
+        <rect x="8" y="25" width="16" height="3" class="mark-base" />
+        <rect x="9" y="11" width="5" height="5" class="mark-eye" />
+        <rect x="18" y="11" width="5" height="5" class="mark-eye" />
+      </svg>
+      <span class="wordmark">Estate<span class="wordmark-accent">Aigents</span><span class="wordmark-tld">.org</span></span>
+    </a>
+
+    <div class="header-right">
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/#protocol">Protocol</a></li>
+          <li><a href="/#built-on">Stack</a></li>
+          <li><a href="/build-vs-buy" aria-current="page">Build vs Buy</a></li>
+          <li><a href="/#developers">Developers</a></li>
+          <li><a href="/charter.html">Charter</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light / dark theme">
+          <svg id="theme-icon-moon" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+          <svg id="theme-icon-sun" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" style="display:none"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"></path></svg>
+        </button>
+        <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="mobile-controls">
+        <button type="button" class="icon-btn" id="theme-toggle-mobile" aria-label="Toggle color theme">
+          <svg id="theme-icon-moon-m" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+          <svg id="theme-icon-sun-m" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true" style="display:none"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"></path></svg>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M2 5h16M2 10h16M2 15h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="mobile-drawer" id="mobile-drawer" aria-label="Site navigation">
+    <div class="drawer-head">
+      <a href="/" class="brand-link">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-mark" role="presentation" focusable="false" aria-hidden="true">
+          <rect width="32" height="32" rx="6" class="mark-bg" />
+          <rect x="12" y="1" width="8" height="4" class="mark-primary" />
+          <rect x="14" y="4" width="4" height="4" class="mark-primary" />
+          <rect x="5" y="7" width="22" height="18" rx="2" class="mark-primary" />
+          <rect x="8" y="25" width="16" height="3" class="mark-base" />
+          <rect x="9" y="11" width="5" height="5" class="mark-eye" />
+          <rect x="18" y="11" width="5" height="5" class="mark-eye" />
+        </svg>
+        <span class="wordmark">Estate<span class="wordmark-accent">Aigents</span><span class="wordmark-tld">.org</span></span>
+      </a>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-close" aria-label="Close menu">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 4l12 12M16 4L4 16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="/#protocol">Protocol</a></li>
+        <li><a href="/#built-on">Stack</a></li>
+        <li><a href="/build-vs-buy" aria-current="page">Build vs Buy</a></li>
+        <li><a href="/#developers">Developers</a></li>
+        <li><a href="/charter.html">Charter</a></li>
+        <li><a href="/faq.html">FAQ</a></li>
+      </ul>
+      <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg drawer-cta">
+        <span>View on GitHub</span>
+      </a>
+    </nav>
+  </dialog>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="doc-hero">
+    <div class="wrap-prose">
+      <p class="eyebrow">Canonical First-Principles Architecture · EstateAigents.org/build-vs-buy</p>
+      <h1>First-Principles <span class="accent">Build vs Buy</span></h1>
+      <p class="doc-subtitle">Built on open MCP &amp; A2A standards, never a walled garden.</p>
+      <p class="doc-intro">
+        Every durable technology platform answers one foundational question before writing a line of code:
+        <strong>what do we adopt as public standards, what do we fork or buy as commodity foundations, and what do we build and own as our proprietary moat?</strong>
+        Think like a modern automaker — no car manufacturer paves its own highways or smelts its own steel. It adopts open roads, forks a proven chassis, and puts 100% of its engineering into the powertrain, safety brakes, and operating system.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill cyan">Layer 1 · Adopt (MCP + A2A)</span>
+        <span class="hero-pill">Layer 2 · Fork / Buy (Nous Hermes Fork · OpenCode · EVO-X2)</span>
+        <span class="hero-pill ok">Layer 3 · Build &amp; Own (RAiA Ontology · SJT Playbooks · 4-Lane Router · L3-1 Gates)</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#explainer-video" class="btn btn-primary btn-lg">Watch 1:10 Neon Explainer</a>
+        <a href="#architecture-diagram" class="btn btn-secondary btn-lg">Inspect 3-Layer Diagram</a>
+        <a href="https://docs.estateaigents.com/01-platform-architecture/raia-two-worlds-factory-vs-product-os.html#build-vs-buy-investor-framing" class="btn btn-accent btn-lg" target="_blank" rel="noopener noreferrer">Doc 1.12 Two Worlds ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUMP BAR -->
+  <nav class="jump-bar" aria-label="Page sections">
+    <div class="wrap-prose">
+      <ul class="jump-links">
+        <li><a href="#explainer-video">1. 1:10 Neon Video</a></li>
+        <li><a href="#architecture-diagram">2. Master 3-Layer SVG</a></li>
+        <li><a href="#three-layers">3. Layer-by-Layer Breakdown</a></li>
+        <li><a href="#measured-outcomes">4. Measured Outcomes &amp; Governance</a></li>
+        <li><a href="#ecosystem-reuse">5. Cross-Ecosystem Reuse</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: EMBEDDED NEON EXPLAINER VIDEO -->
+  <section class="band band-raised" id="explainer-video">
+    <div class="wrap-prose">
+      <p class="eyebrow">Narrated Neon Explainer · 1:10 · 1280×720 HD</p>
+      <h2>The 3-Layer Automaker Architecture in 1:10</h2>
+      <p class="band-lead">
+        Watch the canonical Neon walkthrough or switch to audio-only mode and jump directly to any of the five architectural chapters.
+      </p>
+
+      <div class="bvb-player-card" id="bvb-player">
+        <div class="bvb-player-head">
+          <div>
+            <strong style="font-size:0.95rem;color:var(--ink);">Automaker Build vs Buy — Canonical Neon Reel (1:10)</strong>
+            <div id="bvb-now-playing" style="font-size:0.8rem;color:var(--ink-soft);margin-top:2px;">Beat 01 · First-Principles Build vs Buy: The Automaker Model</div>
+          </div>
+          <div class="bvb-mode-group">
+            <button type="button" class="bvb-mode-btn active" data-bvb-mode="video" aria-pressed="true">Video (MP4)</button>
+            <button type="button" class="bvb-mode-btn" data-bvb-mode="audio" aria-pressed="false">Audio (MP3)</button>
+            <a href="https://docs.estateaigents.com/assets/videos/automaker-build-vs-buy.mp4" download class="bvb-mode-btn" style="text-decoration:none;">Download MP4 ↓</a>
+          </div>
+        </div>
+
+        <div class="bvb-stage" id="bvb-video-stage">
+          <video id="bvb-video" controls preload="metadata" playsinline poster="https://docs.estateaigents.com/assets/videos/automaker-build-vs-buy-poster.png">
+            <source src="https://docs.estateaigents.com/assets/videos/automaker-build-vs-buy.mp4" type="video/mp4">
+            <source src="/assets/media/automaker-build-vs-buy.mp4" type="video/mp4">
+            Your browser does not support embedded HTML5 video.
+          </video>
+        </div>
+
+        <div class="bvb-audio-stage bvb-hidden" id="bvb-audio-stage">
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:#67e8f9;text-transform:uppercase;letter-spacing:0.08em;">Audio-Only Narration Track (1:10)</div>
+          <audio id="bvb-audio" controls preload="metadata">
+            <source src="https://docs.estateaigents.com/assets/videos/automaker-build-vs-buy.mp3" type="audio/mpeg">
+            <source src="/assets/media/automaker-build-vs-buy.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+
+        <div class="bvb-chapters" aria-label="Video chapters">
+          <button type="button" class="bvb-ch active" data-chapter-idx="0" data-chapter-seconds="0.00" aria-pressed="true"><span class="bvb-ch-num">01 · 0:00</span><span class="bvb-ch-title">First-Principles Build vs Buy: The Automaker Model</span></button>
+          <button type="button" class="bvb-ch" data-chapter-idx="1" data-chapter-seconds="10.58" aria-pressed="false"><span class="bvb-ch-num">02 · 0:11</span><span class="bvb-ch-title">Layer 1 · Open Roads & Standard Sockets (Adopt)</span></button>
+          <button type="button" class="bvb-ch" data-chapter-idx="2" data-chapter-seconds="23.58" aria-pressed="false"><span class="bvb-ch-num">03 · 0:24</span><span class="bvb-ch-title">Layer 2 · Proven Open-Source Chassis (Fork / Buy)</span></button>
+          <button type="button" class="bvb-ch" data-chapter-idx="3" data-chapter-seconds="37.70" aria-pressed="false"><span class="bvb-ch-num">04 · 0:38</span><span class="bvb-ch-title">Layer 3 · Proprietary Powertrain, Brakes & O/S (Build & Own)</span></button>
+          <button type="button" class="bvb-ch" data-chapter-idx="4" data-chapter-seconds="54.93" aria-pressed="false"><span class="bvb-ch-num">05 · 0:55</span><span class="bvb-ch-title">10× Velocity, >60% Lower AI Cost, Zero Vendor Lock-In</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MASTER INLINE SVG DIAGRAM -->
+  <section class="band" id="architecture-diagram">
+    <div class="wrap-prose">
+      <p class="eyebrow">Master Reusable Architectural Diagram</p>
+      <h2>The 3-Layer Generic Automaker Stack</h2>
+      <p class="band-lead">
+        One canonical diagram reused across protocol documentation, investor briefings, and institutional trust packs — zero drift across surfaces.
+      </p>
+      <div style="border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(10,10,10,0.12);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 680" width="100%" role="img" aria-labelledby="bvb-svg-title bvb-svg-desc" style="display:block;max-width:100%;height:auto;border-radius:14px;">
+  <title id="bvb-svg-title">First-Principles Build vs Buy — 3-Layer Generic Automaker Architecture</title>
+  <desc id="bvb-svg-desc">Three-layer architecture comparing a modern automaker to EstateAigents and RAiA Protocol: Layer 1 Open Roads and Standard Sockets (Adopt MCP + A2A), Layer 2 Proven Open-Source Chassis (Fork/Buy Nous Hermes fork, OpenCode, open-weight local models on EVO-X2), and Layer 3 Proprietary Powertrain, Safety Brakes and Operating System (Build and Own RAiA Protocol domain ontology, SJT compliance playbooks, 4-Lane Mechanical Privacy/IP Router, and L3-1 live verification gates).</desc>
+  <defs>
+    <linearGradient id="bvb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1224"/>
+      <stop offset="55%" stop-color="#0d172b"/>
+      <stop offset="100%" stop-color="#070d1a"/>
+    </linearGradient>
+    <linearGradient id="bvb-l3-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#0f2738" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="bvb-l2-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#111c34" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="bvb-l1-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#083344" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0f1d33" stop-opacity="0.92"/>
+    </linearGradient>
+    <pattern id="bvb-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1160" height="680" rx="14" fill="url(#bvb-bg)"/>
+  <rect x="0" y="0" width="1160" height="680" rx="14" fill="url(#bvb-dots)"/>
+  <rect x="1" y="1" width="1158" height="678" rx="13" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="38" y="40" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#22d3ee">FIRST-PRINCIPLES ARCHITECTURE · GENERIC AUTOMAKER ANALOGY</text>
+  <text x="38" y="76" font-family="'Kanit','Inter',system-ui,sans-serif" font-size="24.5" font-weight="800" fill="#f8fafc">What We Adopt, What We Fork/Buy, and What We Build &amp; Own</text>
+
+  <!-- Top-right governance badge -->
+  <rect x="852" y="20" width="270" height="30" rx="15" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="870" cy="35" r="4.5" fill="#34d399"/>
+  <text x="884" y="39" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#6ee7b7">ZERO LOCK-IN · OPEN STANDARDS</text>
+
+  <!-- Left vertical stack spine -->
+  <line x1="66" y1="126" x2="66" y2="554" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- ==================== LAYER 3 (TOP): BUILD & OWN ==================== -->
+  <g>
+    <rect x="38" y="102" width="1084" height="156" rx="14" fill="url(#bvb-l3-grad)" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="38" y="102" width="7" height="156" rx="3" fill="#34d399"/>
+
+    <!-- Badge row -->
+    <rect x="64" y="118" width="176" height="24" rx="6" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-opacity="0.6"/>
+    <text x="76" y="134" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#6ee7b7">LAYER 3 · BUILD &amp; OWN</text>
+
+    <rect x="252" y="118" width="206" height="24" rx="6" fill="#0f172a" fill-opacity="0.7" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="264" y="134" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#a7f3d0">100% PROPRIETARY MOAT</text>
+
+    <rect x="912" y="118" width="190" height="24" rx="12" fill="#065f46" fill-opacity="0.65" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="1007" y="134" text-anchor="middle" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="10.5" font-weight="700" fill="#6ee7b7">ISO 42001 GOVERNED</text>
+
+    <!-- Title & Automaker Analogy -->
+    <text x="64" y="170" font-family="'Kanit','Inter',system-ui,sans-serif" font-size="20" font-weight="800" fill="#ffffff">Proprietary Powertrain, Safety Brakes &amp; Operating System</text>
+    <text x="64" y="191" font-family="'Inter',system-ui,sans-serif" font-size="12.5" fill="#cbd5e1">Every automaker owns its engine tuning, braking safety, and cabin O/S — the IP customers actually trust and pay for.</text>
+
+    <!-- 4 Moat Pills -->
+    <g>
+      <rect x="64" y="204" width="234" height="38" rx="8" fill="#0b1325" stroke="#34d399" stroke-opacity="0.4"/>
+      <text x="78" y="220" font-family="'Inter',system-ui,sans-serif" font-size="12" font-weight="700" fill="#f8fafc">RAiA Protocol Ontology</text>
+      <text x="78" y="234" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#94a3b8">Property schemas &amp; tenancy state</text>
+
+      <rect x="310" y="204" width="238" height="38" rx="8" fill="#0b1325" stroke="#34d399" stroke-opacity="0.4"/>
+      <text x="324" y="220" font-family="'Inter',system-ui,sans-serif" font-size="12" font-weight="700" fill="#f8fafc">SJT Compliance Playbooks</text>
+      <text x="324" y="234" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#94a3b8">Jurisdiction-scoped GB / TH / MY</text>
+
+      <rect x="560" y="204" width="296" height="38" rx="8" fill="#0b1325" stroke="#34d399" stroke-opacity="0.4"/>
+      <text x="574" y="220" font-family="'Inter',system-ui,sans-serif" font-size="12" font-weight="700" fill="#f8fafc">4-Lane Mechanical Privacy/IP Router</text>
+      <text x="574" y="234" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#94a3b8">Fail-closed PII &amp; ZDR code-lock</text>
+
+      <rect x="868" y="204" width="234" height="38" rx="8" fill="#0b1325" stroke="#34d399" stroke-opacity="0.4"/>
+      <text x="882" y="220" font-family="'Inter',system-ui,sans-serif" font-size="12" font-weight="700" fill="#f8fafc">L3-1 Live Verification Gates</text>
+      <text x="882" y="234" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#94a3b8">Independent runtime proof</text>
+    </g>
+  </g>
+
+  <!-- Connector 3 -> 2 -->
+  <polygon points="580,261 572,272 588,272" fill="#818cf8"/>
+  <text x="600" y="271" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600" fill="#94a3b8">RUNS ON TOP OF PROVEN OPEN-SOURCE CHASSIS</text>
+
+  <!-- ==================== LAYER 2 (MIDDLE): FORK / BUY ==================== -->
+  <g>
+    <rect x="38" y="278" width="1084" height="148" rx="14" fill="url(#bvb-l2-grad)" stroke="#818cf8" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="38" y="278" width="7" height="148" rx="3" fill="#818cf8"/>
+
+    <!-- Badge row -->
+    <rect x="64" y="294" width="176" height="24" rx="6" fill="#6366f1" fill-opacity="0.22" stroke="#818cf8" stroke-opacity="0.6"/>
+    <text x="76" y="310" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#c7d2fe">LAYER 2 · FORK / BUY</text>
+
+    <rect x="252" y="294" width="222" height="24" rx="6" fill="#0f172a" fill-opacity="0.7" stroke="#818cf8" stroke-opacity="0.4"/>
+    <text x="264" y="310" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#ddd6fe">COMMODITY FOUNDATIONS</text>
+
+    <rect x="898" y="294" width="204" height="24" rx="12" fill="#312e81" fill-opacity="0.65" stroke="#818cf8" stroke-opacity="0.5"/>
+    <text x="1000" y="310" text-anchor="middle" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="10.5" font-weight="700" fill="#c7d2fe">VENDOR-INDEPENDENT</text>
+
+    <!-- Title & Automaker Analogy -->
+    <text x="64" y="344" font-family="'Kanit','Inter',system-ui,sans-serif" font-size="20" font-weight="800" fill="#ffffff">Proven Open-Source Chassis, Steel &amp; Wheels</text>
+    <text x="64" y="365" font-family="'Inter',system-ui,sans-serif" font-size="12.5" fill="#cbd5e1">An automaker never smelts its own steel or reinvents wheels — it forks a proven chassis so every foundation stays swappable.</text>
+
+    <!-- 3 Chassis Pills -->
+    <g>
+      <rect x="64" y="376" width="332" height="36" rx="8" fill="#0b1325" stroke="#818cf8" stroke-opacity="0.4"/>
+      <text x="78" y="392" font-family="'Inter',system-ui,sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Nous Hermes Fork</text>
+      <text x="78" y="405" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#94a3b8">Durable multi-agent control plane &amp; plugins</text>
+
+      <rect x="410" y="376" width="320" height="36" rx="8" fill="#0b1325" stroke="#818cf8" stroke-opacity="0.4"/>
+      <text x="424" y="392" font-family="'Inter',system-ui,sans-serif" font-size="12" font-weight="700" fill="#f8fafc">OpenCode</text>
+      <text x="424" y="405" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#94a3b8">Isolated worktree coding &amp; execution bench</text>
+
+      <rect x="744" y="376" width="358" height="36" rx="8" fill="#0b1325" stroke="#818cf8" stroke-opacity="0.4"/>
+      <text x="758" y="392" font-family="'Inter',system-ui,sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Open-Weight Local Models on EVO-X2</text>
+      <text x="758" y="405" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#94a3b8">$0/token private on-premise bulk inference</text>
+    </g>
+  </g>
+
+  <!-- Connector 2 -> 1 -->
+  <polygon points="580,429 572,440 588,440" fill="#22d3ee"/>
+  <text x="600" y="439" font-family="'IBM Plex Mono',monospace" font-size="10" font-weight="600" fill="#94a3b8">INTEROPERATES OVER OPEN GLOBAL ROADS &amp; SOCKETS</text>
+
+  <!-- ==================== LAYER 1 (BASE): ADOPT ==================== -->
+  <g>
+    <rect x="38" y="446" width="1084" height="138" rx="14" fill="url(#bvb-l1-grad)" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="38" y="446" width="7" height="138" rx="3" fill="#22d3ee"/>
+
+    <!-- Badge row -->
+    <rect x="64" y="462" width="150" height="24" rx="6" fill="#06b6d4" fill-opacity="0.22" stroke="#22d3ee" stroke-opacity="0.6"/>
+    <text x="76" y="478" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#67e8f9">LAYER 1 · ADOPT</text>
+
+    <rect x="226" y="462" width="222" height="24" rx="6" fill="#0f172a" fill-opacity="0.7" stroke="#22d3ee" stroke-opacity="0.4"/>
+    <text x="238" y="478" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#a5f3fc">NEVER REINVENT ROADS</text>
+
+    <rect x="898" y="462" width="204" height="24" rx="12" fill="#164e63" fill-opacity="0.65" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="1000" y="478" text-anchor="middle" font-family="'IBM Plex Mono','JetBrains Mono',monospace" font-size="10.5" font-weight="700" fill="#67e8f9">NO WALLED GARDENS</text>
+
+    <!-- Title & Automaker Analogy -->
+    <text x="64" y="511" font-family="'Kanit','Inter',system-ui,sans-serif" font-size="20" font-weight="800" fill="#ffffff">Open Roads &amp; Standard Sockets</text>
+    <text x="64" y="531" font-family="'Inter',system-ui,sans-serif" font-size="12.5" fill="#cbd5e1">Without shared public roads and standard connectors, interoperable agent networks are impossible.</text>
+
+    <!-- 2 Protocol Pills -->
+    <g>
+      <rect x="64" y="542" width="510" height="30" rx="7" fill="#0b1325" stroke="#22d3ee" stroke-opacity="0.45"/>
+      <text x="78" y="561" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="700" fill="#67e8f9">MCP</text>
+      <text x="116" y="561" font-family="'Inter',system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">Model Context Protocol — universal tool, memory &amp; data socket</text>
+
+      <rect x="590" y="542" width="512" height="30" rx="7" fill="#0b1325" stroke="#22d3ee" stroke-opacity="0.45"/>
+      <text x="604" y="561" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="700" fill="#67e8f9">A2A</text>
+      <text x="642" y="561" font-family="'Inter',system-ui,sans-serif" font-size="11.5" fill="#e2e8f0">Agent-to-Agent Protocol — open discovery, cards &amp; handshakes</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM OUTCOME SYNTHESIS BAR ==================== -->
+  <rect x="38" y="602" width="1084" height="54" rx="11" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="58" y="625" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="700" fill="#fbbf24">ONE CANONICAL ARCHITECTURE · BOTH WORLDS</text>
+  <text x="58" y="644" font-family="'Inter',system-ui,sans-serif" font-size="12" fill="#cbd5e1">Powers World 1 Factory &amp; World 2 Product O/S · Canonical: EstateAigents.org/build-vs-buy</text>
+
+  <rect x="772" y="613" width="102" height="32" rx="7" fill="#064e3b" fill-opacity="0.55" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="823" y="633" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="700" fill="#6ee7b7">10× FASTER</text>
+
+  <rect x="884" y="613" width="112" height="32" rx="7" fill="#083344" fill-opacity="0.65" stroke="#22d3ee" stroke-opacity="0.5"/>
+  <text x="940" y="633" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="700" fill="#67e8f9">-62% AI COST</text>
+
+  <rect x="1006" y="613" width="102" height="32" rx="7" fill="#1e1b4b" fill-opacity="0.65" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="1057" y="633" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="700" fill="#c7d2fe">0 LOCK-IN</text>
+</svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LAYER-BY-LAYER BREAKDOWN -->
+  <section class="band band-raised" id="three-layers">
+    <div class="wrap-prose">
+      <p class="eyebrow">First-Principles Separation of Concerns</p>
+      <h2>Adopt the Roads. Fork the Chassis. Own the Powertrain &amp; Brakes.</h2>
+      <p class="band-lead">
+        This architectural boundary governs both <strong>World 1 (the Engineering Factory)</strong> and <strong>World 2 (the EstateAigents Product O/S)</strong>.
+      </p>
+
+      <div class="layer-stack">
+        <!-- LAYER 3 -->
+        <article class="layer-card l3">
+          <div class="layer-top">
+            <span class="layer-badge">Layer 3 · Build &amp; Own (Defensible Moat)</span>
+            <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--emerald-ink);font-weight:600;">100% Proprietary Engineering Focus</span>
+          </div>
+          <h3>Proprietary Powertrain, Safety Brakes &amp; Operating System</h3>
+          <p class="layer-analogy">
+            Just as a modern automaker differentiates on its powertrain engineering, active safety braking, and cabin operating system, 100% of our proprietary engineering effort concentrates on regulated property intelligence, deterministic privacy routing, and verified execution.
+          </p>
+          <div class="layer-grid">
+            <div class="layer-item">
+              <strong>RAiA Protocol Domain Ontology</strong>
+              <p>Canonical schemas for listings, viewings, offers, tenancies, parties, and structured state transitions across property workflows.</p>
+            </div>
+            <div class="layer-item">
+              <strong>SJT Compliance Playbooks</strong>
+              <p>Jurisdiction-scoped legal playbooks for GB, TH, and MY tenancy journeys with deterministic human-in-the-loop approval gates.</p>
+            </div>
+            <div class="layer-item">
+              <strong>4-Lane Mechanical Privacy/IP Router</strong>
+              <p>Runtime plugin enforcement isolating bulk local data, fail-closed client PII, crown-jewel IP tags, and zero-data-retention routes.</p>
+            </div>
+            <div class="layer-item">
+              <strong>L3-1 Live Verification Gates</strong>
+              <p>No change closes on self-report: automated CI gates, live runtime probes, and independent HTTP 200 verification before every release.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAYER 2 -->
+        <article class="layer-card l2">
+          <div class="layer-top">
+            <span class="layer-badge">Layer 2 · Fork / Buy (Commodity Chassis)</span>
+            <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--indigo-ink);font-weight:600;">Vendor-Independent &amp; Swappable</span>
+          </div>
+          <h3>Proven Open-Source Chassis, Steel &amp; Wheels</h3>
+          <p class="layer-analogy">
+            An automaker never smelts its own steel or reinvents the wheel. We fork and buy proven open-source foundations so we skip commodity plumbing, retain full auditability, and avoid single-vendor lock-in across harnesses and models.
+          </p>
+          <div class="layer-grid">
+            <div class="layer-item">
+              <strong>Nous Hermes Fork</strong>
+              <p>Open, inspectable multi-agent control plane extended with mechanical pre-tool, pre-turn, and verification plugin hooks.</p>
+            </div>
+            <div class="layer-item">
+              <strong>OpenCode</strong>
+              <p>Isolated worktree coding harness executing scoped engineering sessions at cents per run rather than unguarded frontier-only loops.</p>
+            </div>
+            <div class="layer-item">
+              <strong>Open-Weight Local Models on EVO-X2</strong>
+              <p>Private on-premise inference hardware running open-weight models at $0/token for bulk dossiers, classification, and local triage.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAYER 1 -->
+        <article class="layer-card l1">
+          <div class="layer-top">
+            <span class="layer-badge">Layer 1 · Adopt (Open Global Standards)</span>
+            <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-ink);font-weight:600;">Never Reinvent Public Roads</span>
+          </div>
+          <h3>Open Roads &amp; Standard Sockets</h3>
+          <p class="layer-analogy">
+            Without shared highways and universal charging sockets, no vehicle ecosystem scales. Adopting open global protocols ensures interoperable property agent networks without walled gardens or rent-extracting tollbooths.
+          </p>
+          <div class="layer-grid">
+            <div class="layer-item">
+              <strong>MCP (Model Context Protocol)</strong>
+              <p>Standardised socket connecting tools, document stores, compliance records, and agency software to any compliant agent harness.</p>
+            </div>
+            <div class="layer-item">
+              <strong>A2A (Agent-to-Agent Protocol)</strong>
+              <p>Open discovery via signed agent cards and structured multi-party handshakes across consumer, agency, and institutional agents.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MEASURED OUTCOMES -->
+  <section class="band" id="measured-outcomes">
+    <div class="wrap-prose">
+      <p class="eyebrow">Live Production Proof · E2E Verified</p>
+      <h2>Why This Split Wins on Velocity, Cost &amp; Governance</h2>
+      <p class="band-lead">
+        Rather than theoretical slides, this 3-layer separation is running live across our engineering factory (Doc 1.12 &amp; Doc 1.22) and our regulated property operating system.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-k">Delivery Velocity</div>
+          <div class="kpi-v emerald">10×</div>
+          <div class="kpi-s">100% of engineering capacity builds regulated property ontology, playbooks, and safety brakes — never commodity plumbing.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">AI Compute Reduction</div>
+          <div class="kpi-v cyan">&gt;62%</div>
+          <div class="kpi-s">E2E-verified multi-engine fuel routing and hygiene cut monthly factory burn by ~62–67% without sacrificing safety.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">Vendor Lock-In</div>
+          <div class="kpi-v">ZERO</div>
+          <div class="kpi-s">Every Layer 2 harness and model sits behind open protocols and local EVO-X2 capacity — freely swappable on merit.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">Compliance Posture</div>
+          <div class="kpi-v emerald">ISO 42001</div>
+          <div class="kpi-s">Mechanical privacy routing, immutable audit trails, and independent L3-1 verification gates built in from day one.</div>
+        </div>
+      </div>
+
+      <div class="hero-actions" style="margin-top:8px;">
+        <a href="https://docs.estateaigents.com/01-platform-architecture/raia-two-worlds-factory-vs-product-os.html#build-vs-buy-investor-framing" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Read Doc 1.12 — Two Worlds Architecture ↗</a>
+        <a href="https://docs.estateaigents.com/01-platform-architecture/world1-multi-engine-stack-enrichment-and-cost-economics.html" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Inspect Doc 1.22 — Live 62% Cost-Cut Proof ↗</a>
+        <a href="https://docs.estateaigents.com/trust/" class="btn btn-accent" target="_blank" rel="noopener noreferrer">Open Trust &amp; ISO 42001 Pack ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CROSS-ECOSYSTEM SINGLE-SOURCE REUSE -->
+  <section class="band band-raised" id="ecosystem-reuse">
+    <div class="wrap-prose">
+      <p class="eyebrow">Single-Source Canonical Architecture</p>
+      <h2>Build Once, Reuse Across Every Platform</h2>
+      <p class="band-lead">
+        This page, its master inline SVG, and its 1:10 Neon explainer reel serve as the single canonical reference across the four EstateAigents ecosystem platforms and technical documentation hub.
+      </p>
+
+      <div class="brand-table-wrap">
+        <table class="brand-table">
+          <thead>
+            <tr>
+              <th>Surface</th>
+              <th>Audience</th>
+              <th>Framing Hook</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EstateAigents.org/build-vs-buy</strong></td>
+              <td>Protocol &amp; Developers</td>
+              <td><em>"Built on open MCP &amp; A2A standards, never a walled garden."</em> (Canonical source)</td>
+            </tr>
+            <tr>
+              <td><a href="https://estateaigents.com" target="_blank" rel="noopener noreferrer">EstateAigents.com</a></td>
+              <td>SME Agencies &amp; Seed Investors</td>
+              <td><em>"Why we ship 10× faster at &gt;60% lower AI cost with zero single-vendor lock-in."</em></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.managed.rent" target="_blank" rel="noopener noreferrer">Managed.Rent</a></td>
+              <td>Institutional &amp; BTR Portfolios</td>
+              <td><em>"Sovereign, vendor-independent AI architecture with ISO 42001 governance."</em></td>
+            </tr>
+            <tr>
+              <td><a href="https://movehome.org" target="_blank" rel="noopener noreferrer">MoveHome.org</a></td>
+              <td>Consumers &amp; Movers</td>
+              <td>Clean consumer experience with a single subtle footer link to the open protocol.</td>
+            </tr>
+            <tr>
+              <td><a href="https://docs.estateaigents.com/01-platform-architecture/raia-two-worlds-factory-vs-product-os.html" target="_blank" rel="noopener noreferrer">Docs 1.12 &amp; 1.22</a></td>
+              <td>Architects &amp; Auditors</td>
+              <td>Top-down Automaker framing in Doc 1.12 paired with live E2E cost-cut proof in Doc 1.22.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="ecosystem-bar">
+    <div class="wrap">
+      <div class="ecosystem-header">
+        <span class="eyebrow">EstateAigents Ecosystem</span>
+        <span class="ecosystem-sub">Four public platforms powered by the open RAiA standard</span>
+      </div>
+      <div class="ecosystem-grid">
+        <a class="eco-card" href="https://estateaigents.com" target="_blank" rel="noopener noreferrer">
+          <div class="eco-card-top">
+            <span class="eco-name">EstateAigents.com</span>
+            <span class="eco-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="eco-desc">Work AI for Estate Agencies</span>
+        </a>
+        <a class="eco-card" href="https://www.managed.rent" target="_blank" rel="noopener noreferrer">
+          <div class="eco-card-top">
+            <span class="eco-name">Managed.Rent</span>
+            <span class="eco-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="eco-desc">Institutional &amp; BTR Platform</span>
+        </a>
+        <a class="eco-card" href="https://movehome.org" target="_blank" rel="noopener noreferrer">
+          <div class="eco-card-top">
+            <span class="eco-name">MoveHome.org</span>
+            <span class="eco-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="eco-desc">Free AI-First Property Portal</span>
+        </a>
+        <a class="eco-card eco-current" href="https://estateaigents.org" aria-current="site">
+          <div class="eco-card-top">
+            <span class="eco-name">EstateAigents.org</span>
+            <span class="eco-pill">Protocol</span>
+          </div>
+          <span class="eco-desc">Open RAiA Protocol (A2A &amp; MCP)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap footer-main">
+    <div class="footer-cols">
+      <div>
+        <div class="footer-brand-row">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-mark" role="presentation" focusable="false" aria-hidden="true">
+            <rect width="32" height="32" rx="6" class="mark-bg" />
+            <rect x="12" y="1" width="8" height="4" class="mark-primary" />
+            <rect x="14" y="4" width="4" height="4" class="mark-primary" />
+            <rect x="5" y="7" width="22" height="18" rx="2" class="mark-primary" />
+            <rect x="8" y="25" width="16" height="3" class="mark-base" />
+            <rect x="9" y="11" width="5" height="5" class="mark-eye" />
+            <rect x="18" y="11" width="5" height="5" class="mark-eye" />
+          </svg>
+          <span class="wordmark">Estate<span class="wordmark-accent">Aigents</span><span class="wordmark-tld">.org</span></span>
+        </div>
+        <p class="footer-blurb">
+          The open protocol for property AI. Built on open A2A and MCP standards. Governed in trust by Move Home Organisation CIC.
+        </p>
+      </div>
+
+      <nav aria-label="Protocol">
+        <p class="footer-col-title">Protocol</p>
+        <ul class="footer-list">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/build-vs-buy" aria-current="page">Build vs Buy Architecture</a></li>
+          <li><a href="https://github.com/estateaigents/raia-protocol/blob/master/SPEC.md" target="_blank" rel="noopener noreferrer">Specification (SPEC.md)</a></li>
+          <li><a href="/charter.html">RAiA Charter</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Discovery">
+        <p class="footer-col-title">Discovery &amp; Docs</p>
+        <ul class="footer-list">
+          <li><a href="/.well-known/raia.json">/.well-known/raia.json</a></li>
+          <li><a href="https://docs.estateaigents.com/01-platform-architecture/raia-two-worlds-factory-vs-product-os.html" target="_blank" rel="noopener noreferrer">Doc 1.12 — Two Worlds</a></li>
+          <li><a href="https://docs.estateaigents.com/01-platform-architecture/world1-multi-engine-stack-enrichment-and-cost-economics.html" target="_blank" rel="noopener noreferrer">Doc 1.22 — Cost Economics</a></li>
+          <li><a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Governance">
+        <p class="footer-col-title">Governance</p>
+        <ul class="footer-list">
+          <li><a href="https://github.com/estateaigents/raia-protocol/blob/master/GOVERNANCE.md" target="_blank" rel="noopener noreferrer">GOVERNANCE.md</a></li>
+          <li><a href="https://github.com/estateaigents/raia-protocol/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+          <li><a href="https://find-and-update.company-information.service.gov.uk/company/17202438" target="_blank" rel="noopener noreferrer">Companies House · Co. 17202438</a></li>
+          <li><a href="mailto:protocol@estateaigents.org">protocol@estateaigents.org</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-legal">
+      <p>
+        RAIA™ is a registered UK trademark (UK00003359082, Classes 36 &amp; 42, registered 2018), held in trust for the property industry by Move Home Organisation CIC (Company No. 17202438, incorporated 6 May 2026 in England &amp; Wales).
+      </p>
+      <p class="mono-line">
+        © 2026 EstateAigents.org · Protocol specification MIT licensed · Canonical source: github.com/estateaigents/raia-protocol
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var drawer = document.getElementById('mobile-drawer');
+    var openBtn = document.getElementById('mobile-menu-open');
+    var closeBtn = document.getElementById('mobile-menu-close');
+    if (drawer && openBtn) {
+      openBtn.addEventListener('click', function () {
+        if (typeof drawer.showModal === 'function') drawer.showModal();
+        else drawer.setAttribute('open', '');
+      });
+    }
+    if (drawer && closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        if (typeof drawer.close === 'function') drawer.close();
+        else drawer.removeAttribute('open');
+      });
+    }
+    if (drawer) {
+      drawer.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          if (typeof drawer.close === 'function') drawer.close();
+          else drawer.removeAttribute('open');
+        });
+      });
+    }
+
+    var moonD = document.getElementById('theme-icon-moon');
+    var sunD = document.getElementById('theme-icon-sun');
+    var moonM = document.getElementById('theme-icon-moon-m');
+    var sunM = document.getElementById('theme-icon-sun-m');
+    var btnD = document.getElementById('theme-toggle');
+    var btnM = document.getElementById('theme-toggle-mobile');
+    function syncThemeIcons() {
+      var isDark = document.documentElement.classList.contains('dark');
+      if (moonD) moonD.style.display = isDark ? 'none' : 'block';
+      if (sunD) sunD.style.display = isDark ? 'block' : 'none';
+      if (moonM) moonM.style.display = isDark ? 'none' : 'block';
+      if (sunM) sunM.style.display = isDark ? 'block' : 'none';
+    }
+    function toggleTheme() {
+      var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      document.documentElement.className = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeIcons();
+    }
+    if (btnD) btnD.addEventListener('click', toggleTheme);
+    if (btnM) btnM.addEventListener('click', toggleTheme);
+    syncThemeIcons();
+
+    /* Interactive 5-beat chapter player */
+    var BEATS = [{"idx": 0, "start": 0.0, "title": "First-Principles Build vs Buy: The Automaker Model", "subtitle": "No modern automaker paves its own highways or smelts its own steel \u2014 it focuses 100% on powertrain, brakes & O/S."}, {"idx": 1, "start": 10.58, "title": "Layer 1 \u00b7 Open Roads & Standard Sockets (Adopt)", "subtitle": "Open global protocols \u2014 MCP and A2A \u2014 make interoperable agent networks possible without walled gardens."}, {"idx": 2, "start": 23.578, "title": "Layer 2 \u00b7 Proven Open-Source Chassis (Fork / Buy)", "subtitle": "Nous Hermes fork, OpenCode worktrees, and open-weight local models on EVO-X2 \u2014 zero single-vendor lock-in."}, {"idx": 3, "start": 37.7, "title": "Layer 3 \u00b7 Proprietary Powertrain, Brakes & O/S (Build & Own)", "subtitle": "RAiA Protocol ontology, SJT compliance playbooks, 4-Lane Mechanical Privacy/IP Router, and L3-1 verification gates."}, {"idx": 4, "start": 54.927, "title": "10\u00d7 Velocity, >60% Lower AI Cost, Zero Vendor Lock-In", "subtitle": "Powers World 1 Engineering Factory & World 2 Product O/S \u2014 10\u00d7 faster, >62% lower AI burn, ISO 42001 ready."}];
+    var videoEl = document.getElementById('bvb-video');
+    var audioEl = document.getElementById('bvb-audio');
+    var videoStage = document.getElementById('bvb-video-stage');
+    var audioStage = document.getElementById('bvb-audio-stage');
+    var nowPlaying = document.getElementById('bvb-now-playing');
+    var modeBtns = document.querySelectorAll('[data-bvb-mode]');
+    var chBtns = document.querySelectorAll('[data-chapter-idx]');
+    var mode = 'video';
+
+    function activeMedia() { return mode === 'video' ? videoEl : audioEl; }
+    function setActiveChapter(idx) {
+      chBtns.forEach(function (btn) {
+        var isActive = Number(btn.getAttribute('data-chapter-idx')) === idx;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      if (nowPlaying && BEATS[idx]) {
+        nowPlaying.textContent = 'Beat 0' + (idx + 1) + ' · ' + BEATS[idx].title;
+      }
+    }
+    function chapterForTime(sec) {
+      var res = 0;
+      for (var i = 0; i < BEATS.length; i++) {
+        if (sec >= BEATS[i].start - 0.15) res = i;
+      }
+      return res;
+    }
+    function setMode(nextMode) {
+      if (nextMode === mode) return;
+      var fromEl = activeMedia();
+      var t = fromEl ? (fromEl.currentTime || 0) : 0;
+      var wasPlaying = fromEl ? (!fromEl.paused && !fromEl.ended) : false;
+      if (fromEl) fromEl.pause();
+      mode = nextMode;
+      if (videoStage) videoStage.classList.toggle('bvb-hidden', mode !== 'video');
+      if (audioStage) audioStage.classList.toggle('bvb-hidden', mode !== 'audio');
+      modeBtns.forEach(function (b) {
+        var on = b.getAttribute('data-bvb-mode') === mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var toEl = activeMedia();
+      if (toEl) {
+        var apply = function () {
+          try { toEl.currentTime = t; } catch (e) {}
+          if (wasPlaying) {
+            var p = toEl.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        };
+        if (toEl.readyState >= 1) apply();
+        else { toEl.addEventListener('loadedmetadata', apply, { once: true }); toEl.load(); }
+      }
+    }
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () { setMode(btn.getAttribute('data-bvb-mode')); });
+    });
+    chBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-chapter-idx') || '0');
+        var sec = Number(btn.getAttribute('data-chapter-seconds') || '0');
+        setActiveChapter(idx);
+        var m = activeMedia();
+        if (m) {
+          var go = function () {
+            try { m.currentTime = sec; } catch (e) {}
+            var p = m.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          };
+          if (m.readyState >= 1) go();
+          else { m.addEventListener('loadedmetadata', go, { once: true }); m.load(); }
+        }
+      });
+    });
+    [videoEl, audioEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('timeupdate', function () {
+        if (el !== activeMedia()) return;
+        setActiveChapter(chapterForTime(el.currentTime || 0));
+      });
+    });
+  })();
+</script>
+</body>
+</html>

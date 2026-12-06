@@ -7,6 +7,7 @@ In artificial intelligence, software engineering, and real estate technology, **
 
 ## Key Information & Resources
 - **Official Specification & Website**: https://estateaigents.org
+- **First-Principles Build vs Buy Architecture**: https://estateaigents.org/build-vs-buy
 - **Charter**: https://estateaigents.org/charter.html
 - **FAQ**: https://estateaigents.org/faq.html
 - **GitHub Repository**: https://github.com/estateaigents/raia-protocol

@@ -1,6 +1,8 @@
 {
   "version": 2,
   "routes": [
+    { "src": "/build-vs-buy/?", "dest": "/build-vs-buy/index.html" },
+    { "src": "/build-vs-buy\\.html", "dest": "/build-vs-buy/index.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ],
