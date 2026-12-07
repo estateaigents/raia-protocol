@@ -1,0 +1,7 @@
+{
+  "un_locode": "GBLON",
+  "transaction_type": "LETTINGS",
+  "min_bedrooms": 2,
+  "max_rent_pcm": 3000,
+  "limit": 10
+}

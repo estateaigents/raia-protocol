@@ -56,3 +56,7 @@ On macOS/Linux, use `export RAIA_REGISTRY_BASE_URL=...` instead of `$env:...`.
 - [enquiry-l0-l3.example.json](enquiry-l0-l3.example.json) - full L0-L3 enquiry envelope
 - [viewing.example.json](viewing.example.json) - viewing request with three proposed slots (`PROPOSED`)
 - [viewing-confirmed.example.json](viewing-confirmed.example.json) - estate agent confirms one slot (`CONFIRMED`)
+- [property.example.json](property.example.json) - public property card, as `get_property` returns it
+- [search-request.example.json](search-request.example.json) - `search_properties` parameters
+- [search-response.example.json](search-response.example.json) - `search_properties` result
+- [invalid/](invalid/) - payloads every node must reject; CI fails if any of them validates
