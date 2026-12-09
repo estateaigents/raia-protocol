@@ -39,7 +39,9 @@ The portal sends one `application-intake.json` document to the agency's intake o
 2. puts it in front of a person: nothing is confirmed, accepted or sent back to the applicant by automation;
 3. files one work item for it, so it sits in the agency's queue with every other job.
 
-The `application_id` is the idempotency key. A repeated intake for the same id returns the first receipt and records nothing twice. If the agency cannot be reached, the portal keeps the request and retries the forward the next time the stage is read.
+The `application_id` is the idempotency key. A repeated intake for the same id returns the first receipt and records nothing twice. The agency answers with a receipt only once all three steps are done. Any other answer means "not recorded yet": the agency must be able to finish a partly recorded request when the same id arrives again, without putting it in front of a person twice. If the agency cannot be reached, or answers without a receipt, the portal keeps the request and retries the forward the next time the stage is read.
+
+An agency accepts an offer only when it can show the listing is a let. If it cannot tell, it refuses the offer rather than accepting it.
 
 ## 4. Stages
 
