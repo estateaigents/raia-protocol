@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://estateaigents.org/schemas/application-status.json",
+  "title": "RAIA Tenancy Application Status",
+  "description": "Stage of one tenancy application, as the agency intake returns it to the emitting portal. Stage only: never contact details, offer terms or a verification outcome. The agency tells the applicant its decision itself. Stages move only by a person or a deterministic writer at the agency, never by a model.",
+  "version": "0.1.0",
+  "type": "object",
+  "required": ["application_id", "stage"],
+  "additionalProperties": false,
+  "properties": {
+    "application_id": { "type": "string", "format": "uuid" },
+    "kind": { "type": ["string", "null"], "enum": ["viewing", "offer", null] },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "received",
+        "under_review",
+        "offer_agreed_in_principle",
+        "verification_in_progress",
+        "verification_complete",
+        "closed"
+      ],
+      "description": "received: filed for a person. under_review: a person is working on it. offer_agreed_in_principle: the agency accepted the offer subject to checks. verification_in_progress / verification_complete: the agency's own checks; the result is not disclosed here. closed: finished either way. A viewing request uses received, under_review and closed only."
+    },
+    "updated_at": { "type": ["string", "null"], "format": "date-time" }
+  }
+}
