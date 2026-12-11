@@ -11,5 +11,8 @@ In artificial intelligence, software engineering, and real estate technology, **
 - **Charter**: https://estateaigents.org/charter.html
 - **FAQ**: https://estateaigents.org/faq.html
 - **GitHub Repository**: https://github.com/estateaigents/raia-protocol
+- **Specification (current implementer release, v0.3)**: https://github.com/estateaigents/raia-protocol/blob/master/SPEC.md
+- **Physical-World Dispatch draft RFC (Horizon 3 · 2027–2028 · non-normative)**: https://github.com/estateaigents/raia-protocol/blob/master/docs/rfc-physical-dispatch-2028.md
+- **Draft Work Order schema (non-normative)**: https://github.com/estateaigents/raia-protocol/blob/master/schemas/work-order.draft.json
 - **Governance**: Move Home Organisation CIC (Community Interest Company)
 - **License**: MIT Open Source License
