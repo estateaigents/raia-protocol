@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://estateaigents.org/schemas/work-order.draft.json",
+  "title": "RAIA Physical Dispatch Work Order (Draft)",
+  "description": "Non-normative draft schema for a RAIA physical-world dispatch work order. See docs/rfc-physical-dispatch-2028.md. This schema creates no conformance requirement.",
+  "version": "0.1.0-draft",
+  "type": "object",
+  "required": [
+    "work_order_id",
+    "raia_version",
+    "jurisdiction",
+    "title",
+    "summary",
+    "kind",
+    "asset_id",
+    "organisation_id",
+    "executor",
+    "state",
+    "access_grant_ref",
+    "proof_of_completion",
+    "created_at"
+  ],
+  "properties": {
+    "work_order_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique identifier for this work order."
+    },
+    "raia_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-draft)?$",
+      "description": "Version of the RAIA protocol under which this work order was issued."
+    },
+    "jurisdiction": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 country code. Jurisdiction is data, never a code branch."
+    },
+    "title": {
+      "$ref": "#/$defs/LocalisedText",
+      "description": "Short human-readable title in four locales."
+    },
+    "summary": {
+      "$ref": "#/$defs/LocalisedText",
+      "description": "Longer description of the work to be performed in four locales."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["inspect", "repair", "deliver", "access_check"],
+      "description": "Category of physical work to be performed."
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^asset-[a-z]{2}-[a-z0-9-]+$",
+      "description": "Identifier of the physical asset at which work is performed."
+    },
+    "tenancy_id": {
+      "type": ["string", "null"],
+      "pattern": "^tenancy-[a-z]{2}-[a-z0-9-]+$",
+      "description": "Identifier of the tenancy associated with the work order, or null if not applicable."
+    },
+    "organisation_id": {
+      "type": "string",
+      "pattern": "^org-[a-z]{2}-[a-z0-9]+$",
+      "description": "Identifier of the organisation commissioning the work order."
+    },
+    "address": {
+      "$ref": "#/$defs/Address"
+    },
+    "person": {
+      "$ref": "#/$defs/PersonRef"
+    },
+    "statutory_cert_required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["gas_safe", "niceic_part_p", "eicr", "legionella_l8"]
+      },
+      "description": "Statutory certificates required for this work order. Any entry in this array locks executor.executor_type to human_contractor."
+    },
+    "executor": {
+      "$ref": "#/$defs/Executor"
+    },
+    "access_grant_ref": {
+      "$ref": "#/$defs/AccessGrantRef"
+    },
+    "spatial_ref": {
+      "$ref": "#/$defs/SpatialRef"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "GATED",
+        "DISPATCHED",
+        "IN_PROGRESS",
+        "PROOF_PENDING",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED"
+      ],
+      "description": "Current state of the work order in the dispatch pipeline."
+    },
+    "proof_of_completion": {
+      "oneOf": [
+        { "$ref": "#/$defs/ProofOfCompletion" },
+        { "type": "null" }
+      ],
+      "description": "Hashed, sensor- or media-backed evidence that the physical task completed. Null until closure."
+    },
+    "peer_claim": {
+      "$ref": "#/$defs/PeerClaim"
+    },
+    "consent_ref": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Reference to the consent record authorising this work order."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp at which the work order was created."
+    },
+    "scheduled_for": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp at which the work is scheduled to begin."
+    }
+  },
+  "$defs": {
+    "a2a.physical.dispatch": {
+      "type": "object",
+      "description": "Agent Card capability object advertised at /.well-known/agent-card.json. A peer COMPLETED state from the A2A state machine is a claim, not proof that the physical operation completed.",
+      "required": ["supported_executors"],
+      "properties": {
+        "supported_executors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["human_contractor", "iot_actuator", "drone_fleet", "robot_fleet"]
+          },
+          "description": "Executor types this agent is capable of dispatching."
+        },
+        "protocol_standard": {
+          "const": "a2a/v1.0",
+          "description": "Protocol standard under which dispatch messages are exchanged."
+        },
+        "requires_proof_of_completion": {
+          "const": true,
+          "description": "This capability always requires a proof_of_completion before a work order may be closed."
+        }
+      }
+    },
+    "LocalisedText": {
+      "type": "object",
+      "description": "Text stored in four locales as separate per-row language values.",
+      "required": ["en", "th", "ja", "ms"],
+      "additionalProperties": false,
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "th": { "type": "string", "minLength": 1 },
+        "ja": { "type": "string", "minLength": 1 },
+        "ms": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Address": {
+      "type": "object",
+      "description": "Postal address of the asset.",
+      "required": ["line1", "city", "country_code"],
+      "additionalProperties": false,
+      "properties": {
+        "line1": { "type": "string", "minLength": 1 },
+        "line2": { "type": "string" },
+        "city": { "type": "string", "minLength": 1 },
+        "postal_code": { "type": "string" },
+        "country_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        }
+      }
+    },
+    "PersonRef": {
+      "type": "object",
+      "description": "Reference to a person associated with the work order.",
+      "required": ["person_id", "role"],
+      "properties": {
+        "person_id": {
+          "type": "string",
+          "pattern": "^person-[a-z]{2}-[a-z0-9-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["tenant", "landlord", "agent", "contractor"]
+        }
+      }
+    },
+    "Executor": {
+      "type": "object",
+      "description": "The executor responsible for carrying out the physical work.",
+      "required": ["executor_type"],
+      "properties": {
+        "executor_type": {
+          "type": "string",
+          "enum": ["human_contractor", "iot_actuator", "drone_fleet", "robot_fleet"]
+        },
+        "vendor_adapter": {
+          "type": "string",
+          "enum": ["seam", "open_rmf", "vda_5050", "skydio_cloud", "dji_flighthub2", "generic_a2a"]
+        },
+        "capability_ref": {
+          "type": "string",
+          "description": "Reference to the A2A capability advertised in the executor's agent card."
+        }
+      }
+    },
+    "AccessGrantRef": {
+      "type": "object",
+      "description": "Opaque reference to a short-lived access grant. Never contains a raw PIN or secret.",
+      "required": ["grant_id", "credential_kind", "valid_from", "valid_to"],
+      "properties": {
+        "grant_id": {
+          "type": "string",
+          "description": "Opaque identifier for the minted grant."
+        },
+        "credential_kind": {
+          "type": "string",
+          "enum": ["aliro_nfc", "ble", "osdp_card", "pin"]
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "doors": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Identifiers of the specific doors this grant permits access to."
+        },
+        "max_uses": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum number of times this grant may be used."
+        }
+      }
+    },
+    "SpatialRef": {
+      "type": "object",
+      "description": "Lightweight pointer to a spatial frame or floorplan. Not a waypoint dump.",
+      "required": ["frame"],
+      "properties": {
+        "frame": {
+          "type": "string",
+          "enum": ["map", "gps", "nav"]
+        },
+        "map_id": {
+          "type": "string"
+        },
+        "floorplan_ref": {
+          "type": "string"
+        },
+        "dock_id": {
+          "type": "string"
+        }
+      }
+    },
+    "ProofOfCompletion": {
+      "type": "object",
+      "description": "Hashed, sensor- or media-backed proof that the physical task completed.",
+      "required": ["verifier", "verified_at", "evidence"],
+      "properties": {
+        "verifier": {
+          "type": "string",
+          "enum": ["sensor", "human", "cv_model"]
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Evidence" }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "description": "A single piece of hashed evidence backing a proof_of_completion.",
+      "required": ["kind", "sha256"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["photo", "thermal", "video", "sensor_delta", "signed_log", "door_contact"]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "PeerClaim": {
+      "type": "object",
+      "description": "A claim recorded from a peer system. Recorded as a claim, never treated as closure of the work order.",
+      "required": ["source", "state"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["a2a", "vendor"]
+        },
+        "state": {
+          "type": "string",
+          "description": "The state string as reported by the peer system."
+        }
+      }
+    }
+  }
+}
