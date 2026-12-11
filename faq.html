@@ -1182,9 +1182,18 @@
           </div>
 
           <div class="faq-item">
+            <h3 class="faq-q">Does RAiA cover physical maintenance, IoT sensors, drones, or robotics?</h3>
+            <div class="faq-a">
+              <p>Not in any normative form today. <strong>Non-Normative Draft &middot; Horizon 3 (2027&ndash;2028).</strong> A draft RFC published in December 2026 explores extending RAiA coordination to physical dispatch: one canonical <code>WorkOrder</code> envelope spanning <code>human_contractor</code> today, <code>iot_actuator</code> and <code>drone_fleet</code> next, and <code>robot_fleet</code> from 2028.</p>
+              <p>The draft maps existing standards rather than replacing them &mdash; Matter 1.6, Aliro 1.0, VDA 5050 3.0.0, ISO 21423:2026 and UK CAA BVLOS &mdash; and requires sensor- or media-backed <code>proof_of_completion</code> before a work order may close. An executor-capable agent advertises <code>a2a.physical.dispatch</code> in its A2A Agent Card.</p>
+              <p>The draft does not modify RAiA v0.3, creates no conformance requirement, and expresses no commitment to ship. Review and comment on <a href="https://github.com/estateaigents/raia-protocol/blob/master/docs/rfc-physical-dispatch-2028.md" target="_blank" rel="noopener noreferrer">docs/rfc-physical-dispatch-2028.md</a>; the accompanying draft schema is <a href="https://github.com/estateaigents/raia-protocol/blob/master/schemas/work-order.draft.json" target="_blank" rel="noopener noreferrer">schemas/work-order.draft.json</a>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
             <h3 class="faq-q">How do AI assistants query RAiA?</h3>
             <div class="faq-a">
-              <p>Via the RAiA MCP server at <code>mcp.estateaigents.com</code> (publishing Q3 2026).</p>
+              <p>Via the RAiA MCP server at <code>mcp.estateaigents.com</code>. The reference server in <code>mcp/</code> ships with the v0.3 implementer release; the hosted endpoint is a v1.0 certification target.</p>
               <p>Any AI assistant that supports MCP — including Claude, GPT, Gemini, and custom agents — can connect to the RAiA MCP server and use these tools:</p>
               <p><strong>raia_search</strong> — search available properties by location, type, requirements<br>
               <strong>raia_agent_card</strong> — retrieve a specific agent's card and portfolio details<br>
@@ -1197,7 +1206,7 @@
           <div class="faq-item">
             <h3 class="faq-q">Is there an SDK?</h3>
             <div class="faq-a">
-              <p>The reference MCP server and SDK publish with v1.0 in Q3 2026.</p>
+              <p>The reference MCP server (<code>mcp/</code>) and SDK (<code>sdk/</code>) ship with the v0.3 implementer release. v1.0 is the certification target, not a dated commitment.</p>
               <p>Pre-release access is available through the schema working group. Open an issue labelled <code>schema-working-group</code> at <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer">github.com/estateaigents/raia-protocol</a> to join.</p>
               <p>Current published materials: <code>SPEC.md</code> — protocol specification; <code>CHARTER.md</code> — founding governance document; <code>glossary.yaml</code> — canonical domain glossary; <code>schemas/</code> — Draft 2020-12 JSON Schemas; <code>modules/GB/</code> and <code>modules/TH/</code> — jurisdiction modules.</p>
             </div>
@@ -1300,7 +1309,7 @@
               <p>The simplest implementation is publishing an Agent Card at <code>/.well-known/raia.json</code> on your website.</p>
               <p>This tells AI agents who you are, what you offer, what jurisdictions you operate in, and how to query your portfolio.</p>
               <p>For agencies on <a href="https://estateaigents.com" target="_blank" rel="noopener noreferrer">EstateAigents.com</a> and institutional portfolios on <a href="https://www.managed.rent" target="_blank" rel="noopener noreferrer">Managed.Rent</a>, this is handled automatically.</p>
-              <p>For technical implementation on your own systems, the specification is at <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer">github.com/estateaigents/raia-protocol</a>. The SDK publishes Q3 2026.</p>
+              <p>For technical implementation on your own systems, the specification is at <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer">github.com/estateaigents/raia-protocol</a>. The reference SDK in <code>sdk/</code> ships with the v0.3 implementer release.</p>
               <p>To join the verified agent registry, open an issue at <a href="https://github.com/estateaigents/raia-protocol/issues" target="_blank" rel="noopener noreferrer">github.com/estateaigents/raia-protocol</a> labelled <code>registry-application</code>.</p>
             </div>
           </div>
@@ -1350,14 +1359,14 @@
               <p>MCP is how AI assistants connect to tools and data. RAiA publishes an MCP server that any AI assistant can use to query property data.</p>
               <p>If you are building an AI assistant of any kind — Claude, GPT, Gemini, or custom — and your users might want to find a property, rent a flat, or manage a tenancy, you connect to the RAiA MCP server.</p>
               <p>The MCP server exposes: <code>raia_search</code> (find available properties), <code>raia_agent_card</code> (get agent details), <code>raia_verify</code> (check agent compliance), and <code>raia_enquire</code> (initiate a transaction).</p>
-              <p>The MCP server publishes at <code>mcp.estateaigents.com</code> with v1.0 in Q3 2026.</p>
+              <p>The reference MCP server ships in <code>mcp/</code> with v0.3; the hosted endpoint at <code>mcp.estateaigents.com</code> is a v1.0 certification target.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <h3 class="faq-q">Is there a test environment?</h3>
             <div class="faq-a">
-              <p>A sandbox environment is planned for Q3 2026 alongside the v1.0 SDK release. It will include test agent cards, mock property portfolios, and simulated compliance checks across GB and TH jurisdictions.</p>
+              <p>A sandbox environment is planned alongside v1.0, the certification target; no date is committed. It will include test agent cards, mock property portfolios, and simulated compliance checks across GB and TH jurisdictions.</p>
               <p>To be notified when the sandbox is available, star the repo at <a href="https://github.com/estateaigents/raia-protocol" target="_blank" rel="noopener noreferrer">github.com/estateaigents/raia-protocol</a> and watch for releases.</p>
             </div>
           </div>

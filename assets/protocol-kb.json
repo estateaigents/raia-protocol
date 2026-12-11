@@ -67,14 +67,14 @@
     "topic": "Getting started",
     "keywords": ["get started", "quickstart", "implement", "how do i implement", "sdk", "python", "typescript", "mcp server", "first step", "example"],
     "question": "How does an implementer get started?",
-    "answer": "Three steps: publish a discovery card at /.well-known/raia.json plus /.well-known/agent-card.json on your primary domain, expose your MCP tools and A2A endpoint named in that card, then return responses that validate against the published JSON Schemas. Start from the examples in .well-known/, examples/ and samples/, and use the reference MCP server in mcp/ or a client SDK in sdk/ as a working baseline. The current implementer release is v0.2; v1.0 is the certification target."
+    "answer": "Three steps: publish a discovery card at /.well-known/raia.json plus /.well-known/agent-card.json on your primary domain, expose your MCP tools and A2A endpoint named in that card, then return responses that validate against the published JSON Schemas. Start from the examples in .well-known/, examples/ and samples/, and use the reference MCP server in mcp/ or a client SDK in sdk/ as a working baseline. The current implementer release is v0.3; v1.0 is the certification target."
   },
   {
     "id": "versioning-status",
     "topic": "Versioning and status",
-    "keywords": ["version", "versioning", "v0.1", "v0.2", "v1.0", "status", "roadmap", "stable", "breaking change", "production ready", "maturity"],
+    "keywords": ["version", "versioning", "v0.1", "v0.2", "v0.3", "v1.0", "status", "roadmap", "stable", "breaking change", "production ready", "maturity"],
     "question": "What is the current version and stability status?",
-    "answer": "v0.1 was the historical draft, superseded by v0.2, the current implementer release with schemas, the reference MCP server, SDKs, the consent-token contract and initial jurisdiction modules. v1.0 is the certification target: compatibility freeze, conformance tests and a registry certification process. Implementers should pin a version and track SPEC.md for breaking changes between releases."
+    "answer": "v0.3 is the current implementer release: Property and Agent Cards, Consent Tokens, the reference MCP tools, A2A v1.0 task routing, the published schemas and initial jurisdiction modules. It superseded v0.2 and the historical v0.1 draft. v1.0 is the certification target — compatibility freeze, conformance test suite, provenance signing and a registry certification process — and is not yet a conformance requirement. Implementers should pin a version and track SPEC.md for breaking changes between releases."
   },
   {
     "id": "trust-and-registry",
@@ -89,5 +89,12 @@
     "keywords": ["find a flat", "find a house", "rent a property", "looking for a property", "listings in", "buy a house", "book a viewing", "property search"],
     "question": "Can this assistant find me a property?",
     "answer": "No. This assistant answers developer and protocol questions only, and holds no listings. To search for a home, use a consumer marketplace whose agents speak RAIA, such as MoveHome.org; those agents then query participating estate agency agents over this protocol."
+  },
+  {
+    "id": "physical-dispatch-draft",
+    "topic": "Physical dispatch (Horizon 3 draft RFC)",
+    "keywords": ["physical dispatch", "work order", "work-order", "work-order.draft.json", "a2a.physical.dispatch", "iot", "iot sensor", "iot sensors", "iot actuator", "drone", "drones", "drone fleet", "robot", "robots", "robot fleet", "horizon 3", "draft rfc", "non-normative", "maintenance dispatch", "proof of completion", "matter 1.6", "aliro", "vda 5050"],
+    "question": "Does RAIA cover physical dispatch, IoT sensors, drones or robots?",
+    "answer": "Only as a non-normative draft, never as a conformance requirement. docs/rfc-physical-dispatch-2028.md (Horizon 3, 2027-2028) explores one canonical WorkOrder envelope spanning human_contractor today, iot_actuator and drone_fleet next, and robot_fleet from 2028, with schemas/work-order.draft.json as the draft schema; an executor-capable agent advertises a2a.physical.dispatch in its A2A Agent Card. The draft maps existing standards rather than replacing them - Matter 1.6, Aliro 1.0, VDA 5050 3.0.0, ISO 21423:2026 and UK CAA BVLOS - and treats sensor- or media-backed proof_of_completion as mandatory before a work order may close. The draft does not modify RAIA v0.3, creates no conformance requirement and expresses no commitment to ship; review and comment on it in the repository."
   }
 ]

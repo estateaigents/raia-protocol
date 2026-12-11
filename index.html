@@ -1691,6 +1691,51 @@
     </div>
   </section>
 
+  <!-- Protocol Roadmap & Open RFCs -->
+  <section id="roadmap" class="band">
+    <div class="wrap">
+      <p class="eyebrow">Protocol Roadmap &amp; Open RFCs</p>
+      <h2 class="section-heading">What is shipped, what is frozen, what is still a draft</h2>
+      <p class="section-lead">
+        Each status carries a different weight of commitment. A live release is implementable today. A certification target is not yet a conformance requirement. A draft RFC creates no obligation on any implementer.
+      </p>
+
+      <div class="section-body">
+        <div class="grid-3">
+          <div class="info-card">
+            <div>
+              <span class="cap-num">v0.3 · LIVE · IMPLEMENTER RELEASE</span>
+              <h3>Shipped today</h3>
+              <p>Property and Agent Cards, Consent Tokens, the reference MCP tools, and A2A v1.0 task routing &mdash; with the schemas, canonical glossary and reference implementations published in the repository.</p>
+            </div>
+            <a class="card-link" href="https://github.com/estateaigents/raia-protocol/blob/master/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md &rarr;</a>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <span class="cap-num">v1.0 · CERTIFICATION TARGET</span>
+              <h3>Not yet a conformance requirement</h3>
+              <p>Compatibility freeze, a conformance test suite, provenance signing, and a registry certification process. Until the freeze lands, implementers should pin a version and track breaking changes.</p>
+            </div>
+            <a class="card-link" href="https://github.com/estateaigents/raia-protocol/blob/master/GOVERNANCE.md" target="_blank" rel="noopener noreferrer">GOVERNANCE.md &rarr;</a>
+          </div>
+
+          <div class="info-card">
+            <div>
+              <span class="cap-num">HORIZON 3 · DRAFT RFC · 2027&ndash;2028 · NON-NORMATIVE</span>
+              <h3>Physical-world dispatch</h3>
+              <p>One canonical <code>WorkOrder</code> envelope spanning <code>human_contractor</code> today, <code>iot_actuator</code> and <code>drone_fleet</code> next, and <code>robot_fleet</code> from 2028 &mdash; mapping Matter 1.6, Aliro 1.0, VDA 5050 3.0.0, ISO 21423:2026 and UK CAA BVLOS, with sensor- or media-backed <code>proof_of_completion</code> mandatory before closure.</p>
+            </div>
+            <div class="inline-links">
+              <a href="https://github.com/estateaigents/raia-protocol/blob/master/docs/rfc-physical-dispatch-2028.md" target="_blank" rel="noopener noreferrer">rfc-physical-dispatch-2028.md &rarr;</a>
+              <a href="https://github.com/estateaigents/raia-protocol/blob/master/schemas/work-order.draft.json" target="_blank" rel="noopener noreferrer">work-order.draft.json &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Developer Quickstart + Security Tiers -->
   <section id="developers" class="band">
     <div class="wrap">
