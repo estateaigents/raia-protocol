@@ -593,7 +593,8 @@
     color: var(--ink-soft);
   }
 
-  .footer-main { padding: 48px 0 40px; }
+  /* vertical only — keep .wrap's horizontal padding (same specificity, later rule would zero it) */
+  .footer-main { padding-top: 48px; padding-bottom: 40px; }
   .footer-cols {
     display: grid;
     grid-template-columns: 1fr;

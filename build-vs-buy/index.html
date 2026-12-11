@@ -397,7 +397,8 @@
     background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent-border);
   }
   .eco-desc { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-soft); }
-  .footer-main { padding: 48px 0 40px; }
+  /* vertical only — keep .wrap's horizontal padding (same specificity, later rule would zero it) */
+  .footer-main { padding-top: 48px; padding-bottom: 40px; }
   .footer-cols { display: grid; grid-template-columns: 1fr; gap: 32px; }
   @media (min-width: 640px) { .footer-cols { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 900px) { .footer-cols { grid-template-columns: 1.45fr 1fr 1fr 1fr; gap: 40px; } }
