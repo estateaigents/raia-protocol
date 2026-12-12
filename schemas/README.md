@@ -10,6 +10,8 @@ Published with v0.3 (November 2026). Field definitions in prose are in [SPEC.md]
 | `agent.json` | 0.1.0 | Discovery card with compliance, endpoints, A2A interop, consent endpoint, and max data level |
 | `enquiry.json` | 0.2.0 | Transaction lifecycle plus L0/L1/L2/L3 data-level envelopes |
 | `viewing.json` | 0.2.0 | Viewing request and confirmation — buyer agent proposes up to 3 slots, estate agent confirms one or counter-proposes |
+| `application-intake.json` | 0.1.0 | Viewing request or lettings offer forwarded from a portal node to the listing agency ([guide](../docs/raia-tenancy-acquisition-protocol.md)) |
+| `application-status.json` | 0.1.0 | Stage of one application, stage only |
 
 ## property.json
 

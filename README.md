@@ -8,6 +8,12 @@
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Trademark](https://img.shields.io/badge/trademark-UK00003359082-green)](https://trademarks.ipo.gov.uk/)
 
+## EstateAigents.org and this repository
+
+[EstateAigents.org](https://estateaigents.org) is the home of the RAIA Protocol, and this repository is its single source of truth: the specification, JSON Schemas, conformance checks, reference MCP server and SDKs. It is an open, MIT-licensed standard. Any portal, agency platform or personal agent can implement it without a commercial relationship with EstateAigents Ltd.
+
+Product nodes implement the protocol; they do not define it. EstateAigents.com (agency platform) and MoveHome.org (consumer portal and agent registry) are reference implementations. Where a node's behaviour and this repository disagree, this repository wins and the node is fixed.
+
 ## What RAIA Defines
 
 | Capability | What it defines |
@@ -44,6 +50,8 @@ Production implementations should use v0.2 only with registry-issued credentials
 | [property.json](schemas/property.json) | 0.2.0 | Public property card for lettings and sales |
 | [enquiry.json](schemas/enquiry.json) | 0.2.0 | Transaction lifecycle plus L0/L1/L2/L3 data-level envelopes |
 | [viewing.json](schemas/viewing.json) | 0.1.0 | Viewing request — buyer agent proposes up to 3 slots, estate agent confirms one |
+| [application-intake.json](schemas/application-intake.json) | 0.1.0 | Viewing request or lettings offer forwarded from a portal node to the listing agency |
+| [application-status.json](schemas/application-status.json) | 0.1.0 | Stage of one application, read back by the portal node (stage only, no personal data) |
 
 Providers expose a RAIA card at:
 
@@ -103,6 +111,12 @@ See [SPEC.md](SPEC.md) and [SECURITY.md](SECURITY.md) for issuer rules, JWT clai
 5. Follow the jurisdiction module for each market you operate in.
 
 Full documentation: [estateaigents.org](https://estateaigents.org)
+
+## Protocol guides
+
+- [Tenancy acquisition](docs/raia-tenancy-acquisition-protocol.md) — `request_viewing`, `submit_offer`, `get_application_status`; portal-to-agency intake; stages; who may move a stage
+- [Agent registry](docs/raia-agent-registry.md) — joining, `_raia-verify` DNS domain proof, health checks, the trust rule
+- [A2A push and transport security](docs/raia-a2a-push-and-security.md) — signed push notifications, callback rules, service-to-service doors
 
 ## HTTP API contracts
 

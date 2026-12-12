@@ -1,0 +1,10 @@
+{
+  "application_id": "3f1c2a5e-8b7d-4c1e-9a2b-1234567890ab",
+  "kind": "offer",
+  "raia_id": "prop-gb-acme-000214",
+  "applicant": { "name": "Sam Applicant", "email": "sam@example.com", "phone": "+447700900123" },
+  "message": "We would like to offer on this flat.",
+  "offer": { "rent_pcm": 2450, "currency": "GBP", "move_in_date": "2027-01-15", "term_months": 12, "occupants": 2 },
+  "source": { "origin": "movehome.org" },
+  "submitted_at": "2026-12-09T10:00:00Z"
+}
