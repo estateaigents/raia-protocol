@@ -121,7 +121,10 @@
   var CSS = [
     '.rpc-root{--rpc-bg:#121A2E;--rpc-panel:#0B0F1C;--rpc-border:#1E293B;--rpc-text:#F8FAFC;--rpc-dim:#94A3B8;--rpc-accent:#06B6D4;--rpc-user:#1E293B;font-family:Inter,system-ui,sans-serif;position:fixed;bottom:20px;right:20px;z-index:9998;display:flex;flex-direction:column;align-items:flex-end;gap:12px}',
     'html.light .rpc-root{--rpc-bg:#FFFFFF;--rpc-panel:#FFFFFF;--rpc-border:#E2E8F0;--rpc-text:#0F172A;--rpc-dim:#475569;--rpc-accent:#0891B2;--rpc-user:#F1F5F9}',
-    '.rpc-toggle{display:flex;align-items:center;gap:8px;background:var(--rpc-accent);color:#04121A;border:0;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}',
+    '.rpc-toggle{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--rpc-accent);color:#04121A;border:0;border-radius:999px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}',
+    '@media(min-width:640px){.rpc-toggle{padding:12px 18px}}',
+    '.rpc-label{display:none}',
+    '@media(min-width:640px){.rpc-label{display:inline}}',
     '.rpc-toggle:hover{filter:brightness(1.08)}',
     '.rpc-panel{width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--rpc-panel);color:var(--rpc-text);border:1px solid var(--rpc-border);border-radius:14px;overflow:hidden;box-shadow:0 20px 48px rgba(0,0,0,.4)}',
     '.rpc-panel[hidden]{display:none}',
@@ -166,10 +169,10 @@
       '    <button class="rpc-send" type="submit">Ask</button>',
       '  </form>',
       '</div>',
-      '<button type="button" class="rpc-toggle" aria-expanded="false" aria-controls="rpc-panel">',
-      '  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
-      '  Protocol Q&amp;A',
-      '</button>'
+      '  <button type="button" class="rpc-toggle" aria-expanded="false" aria-controls="rpc-panel" aria-label="Open Protocol Q&A">',
+      '    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+      '    <span class="rpc-label">Protocol Q&amp;A</span>',
+      '  </button>'
     ].join('');
     document.body.appendChild(root);
 
