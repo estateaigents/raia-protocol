@@ -1,0 +1,52 @@
+{
+  "properties": [
+    {
+      "raia_id": "prop-gb-acme-000214",
+      "raia_version": "0.3",
+      "agent_card_url": "https://agent.example.com/.well-known/raia.json",
+      "transaction_type": "LETTINGS",
+      "status": "AVAILABLE",
+      "property_type": "FLAT",
+      "location": {
+        "district": "Fitzrovia W1T",
+        "postcode_district": "W1T",
+        "un_locode": "GBLON",
+        "lat": null,
+        "lng": null
+      },
+      "headline": "2-bedroom flat to rent in Fitzrovia W1T",
+      "description": null,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "floor_area_sqm": null,
+      "available_from": "2027-02-19",
+      "asking_rent_pcm": 2990,
+      "rent_frequency": "MONTHLY",
+      "currency": "GBP",
+      "epc_rating": "D",
+      "features": [
+        "FURNISHED",
+        "DISHWASHER"
+      ],
+      "media": {
+        "photos": [
+          {
+            "url": "https://cdn.example.com/photos/000214-0.jpg",
+            "order": 0
+          }
+        ]
+      },
+      "listing_agent": {
+        "name": "Acme Lettings",
+        "raia_id": "org-gb-acme",
+        "verified": true
+      },
+      "enquiry_endpoint": "https://agent.example.com/api/raia/enquire",
+      "session_ttl_hours": 24
+    }
+  ],
+  "total": 1,
+  "count": 1,
+  "offset": 0,
+  "limit": 10
+}

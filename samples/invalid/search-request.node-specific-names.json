@@ -1,0 +1,7 @@
+{
+  "un_locode": "GBLON",
+  "service_type": "long_term",
+  "bedrooms_min": 2,
+  "rent_pcm_max": 3000,
+  "limit": 10
+}

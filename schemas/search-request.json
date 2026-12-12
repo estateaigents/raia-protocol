@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://estateaigents.org/schemas/search-request.json",
+  "title": "RAIA search_properties request",
+  "description": "Parameters of the search_properties skill (A2A DataPart {skill, params}) and of the raia_search MCP tool. Every node accepts these names. Unknown keys are rejected. A node that cannot apply an optional filter must refuse the request, never ignore the filter.",
+  "version": "0.3.0",
+  "type": "object",
+  "required": [
+    "un_locode",
+    "transaction_type"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "un_locode": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}[A-Z0-9]{3}$"
+    },
+    "transaction_type": {
+      "type": "string",
+      "enum": [
+        "LETTINGS",
+        "SALES"
+      ]
+    },
+    "property_type": {
+      "type": "string",
+      "enum": [
+        "FLAT",
+        "APARTMENT",
+        "STUDIO",
+        "MAISONETTE",
+        "TERRACED",
+        "END_TERRACE",
+        "SEMI_DETACHED",
+        "DETACHED",
+        "BUNGALOW",
+        "COTTAGE",
+        "TOWNHOUSE",
+        "LAND",
+        "COMMERCIAL",
+        "OTHER"
+      ]
+    },
+    "min_bedrooms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50
+    },
+    "max_bedrooms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50
+    },
+    "min_rent_pcm": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_rent_pcm": {
+      "type": "number",
+      "minimum": 0
+    },
+    "min_price": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_price": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "available_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "furnishing": {
+      "type": "string",
+      "enum": [
+        "FURNISHED",
+        "PART_FURNISHED",
+        "UNFURNISHED",
+        "FURNISHED_OR_UNFURNISHED"
+      ]
+    },
+    "parking": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "OFF_STREET",
+          "GARAGE",
+          "ALLOCATED",
+          "RESIDENTS_PERMIT",
+          "ON_STREET",
+          "NONE"
+        ]
+      },
+      "maxItems": 6
+    },
+    "outside_space": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "PRIVATE_GARDEN",
+          "COMMUNAL_GARDEN",
+          "BALCONY",
+          "TERRACE",
+          "ROOF_TERRACE",
+          "COURTYARD",
+          "NONE"
+        ]
+      },
+      "maxItems": 7
+    },
+    "tenure": {
+      "type": "string",
+      "enum": [
+        "FREEHOLD",
+        "LEASEHOLD",
+        "SHARE_OF_FREEHOLD",
+        "COMMONHOLD"
+      ]
+    },
+    "epc_min_rating": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ]
+    },
+    "min_floor_area_sqm": {
+      "type": "number",
+      "minimum": 0
+    },
+    "term_months": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0
+    }
+  }
+}
