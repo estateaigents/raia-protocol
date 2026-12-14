@@ -11,7 +11,9 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test --test-force-exit dist/test/a2a.test.js",
+    "a2a:staging": "tsc && node dist/test/a2a-mock-agents.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
