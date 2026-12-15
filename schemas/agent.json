@@ -3,7 +3,7 @@
   "$id": "https://estateaigents.org/schemas/agent.json",
   "title": "RAIA Agent Card",
   "description": "Discovery card for RAIA-compliant estate agents. Every RAIA participant exposes this document at /.well-known/raia.json on their domain (the pre-ADR-438 path /.well-known/raia-agent.json is a deprecated alias that permanently redirects, HTTP 308, to it). The estateaigents.org registry indexes verified cards.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "object",
   "required": [
     "raia_id",

@@ -49,10 +49,14 @@ export function createRaiaServer(adapter: RaiaRegistryAdapter): McpServer {
     version: "0.2.0",
   });
 
-  registerSearchTool(server, adapter);
-  registerGetPropertyTool(server, adapter);
-  registerVerifyAgentTool(server, adapter);
-  registerRequestViewingTool(server, adapter);
+  // Tool annotations: readOnlyHint openWorldHint destructiveHint
+  const readOnly = { readOnlyHint: true, openWorldHint: false, destructiveHint: false };
+  const readWrite = { readOnlyHint: false, openWorldHint: false, destructiveHint: false };
+
+  registerSearchTool(server, adapter, readOnly);
+  registerGetPropertyTool(server, adapter, readOnly);
+  registerVerifyAgentTool(server, adapter, readOnly);
+  registerRequestViewingTool(server, adapter, readWrite);
 
   return server;
 }

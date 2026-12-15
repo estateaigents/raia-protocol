@@ -11,11 +11,12 @@ import { SearchInputSchema } from "../schemas.js";
 
 export function registerSearchTool(
   server: McpServer,
-  adapter: RaiaRegistryAdapter
+  adapter: RaiaRegistryAdapter,
+  annotations: { readOnlyHint?: boolean; openWorldHint?: boolean; destructiveHint?: boolean } = { readOnlyHint: true, openWorldHint: false, destructiveHint: false }
 ): void {
   server.tool(
     "raia_search",
-    "Search for properties matching structured requirements. Returns property cards at district level — full address is withheld until a viewing is confirmed. Supports lettings and sales across all RAIA-registered jurisdictions.",
+    "Search properties in the RAIA registry using structured criteria. Always specify un_locode (UN/LOCODE format, e.g. GBLON for London) or transaction_type (RESIDENTIAL_LETTINGS or RESIDENTIAL_SALES) to filter results. Results include masked address details (district level) and raia_id for fetching full cards via raia_get_property.",
     {
       un_locode: SearchInputSchema.shape.un_locode,
       transaction_type: SearchInputSchema.shape.transaction_type,
@@ -38,6 +39,7 @@ export function registerSearchTool(
       limit: SearchInputSchema.shape.limit,
       offset: SearchInputSchema.shape.offset,
     },
+    annotations,
     async (params) => {
       const parsed = SearchInputSchema.safeParse(params);
       if (!parsed.success) {
