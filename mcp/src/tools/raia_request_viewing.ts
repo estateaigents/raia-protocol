@@ -18,7 +18,8 @@ import { RequestViewingInputSchema } from "../schemas.js";
 
 export function registerRequestViewingTool(
   server: McpServer,
-  adapter: RaiaRegistryAdapter
+  adapter: RaiaRegistryAdapter,
+  annotations: { readOnlyHint?: boolean; openWorldHint?: boolean; destructiveHint?: boolean } = { readOnlyHint: false, openWorldHint: false, destructiveHint: false }
 ): void {
   server.tool(
     "raia_request_viewing",
@@ -30,6 +31,7 @@ export function registerRequestViewingTool(
       viewing_type: RequestViewingInputSchema.shape.viewing_type,
       qualification: RequestViewingInputSchema.shape.qualification,
     },
+    annotations,
     async (params) => {
       const parsed = RequestViewingInputSchema.safeParse(params);
       if (!parsed.success) {

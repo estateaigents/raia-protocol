@@ -15,14 +15,16 @@ import { VerifyAgentInputSchema } from "../schemas.js";
 
 export function registerVerifyAgentTool(
   server: McpServer,
-  adapter: RaiaRegistryAdapter
+  adapter: RaiaRegistryAdapter,
+  annotations: { readOnlyHint?: boolean; openWorldHint?: boolean; destructiveHint?: boolean } = { readOnlyHint: true, openWorldHint: false, destructiveHint: false }
 ): void {
   server.tool(
     "raia_verify_agent",
-    "Verify an estate agent's compliance status in the RAIA registry. Returns their verification status (ACTIVE/SUSPENDED/EXPIRED/NOT_FOUND), compliance body memberships, and protocol endpoints. Only ACTIVE verified agents can list properties and receive enquiries.",
+    "Verify an estate agent's status in the RAIA registry. Returns ACTIVE / SUSPENDED / EXPIRED / NOT_FOUND, compliance bodies, and authorized endpoints (SPEC §7). Always verify an agent before initiating high-trust workflows.",
     {
       raia_id: VerifyAgentInputSchema.shape.raia_id,
     },
+    annotations,
     async ({ raia_id }) => {
       const parsed = VerifyAgentInputSchema.safeParse({ raia_id });
       if (!parsed.success) {

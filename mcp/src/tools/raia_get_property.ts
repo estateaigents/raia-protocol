@@ -11,14 +11,16 @@ import { GetPropertyInputSchema } from "../schemas.js";
 
 export function registerGetPropertyTool(
   server: McpServer,
-  adapter: RaiaRegistryAdapter
+  adapter: RaiaRegistryAdapter,
+  annotations: { readOnlyHint?: boolean; openWorldHint?: boolean; destructiveHint?: boolean } = { readOnlyHint: true, openWorldHint: false, destructiveHint: false }
 ): void {
   server.tool(
     "raia_get_property",
-    "Retrieve a full property card by its stable RAIA property identifier (raia_id). Address remains masked to district level — full address is only released after a human-approved viewing is confirmed.",
+    "Get full details for a single property by raia_id. Address details are masked to district level — full address released only after a human-approved viewing request (SPEC §5).",
     {
       raia_id: GetPropertyInputSchema.shape.raia_id,
     },
+    annotations,
     async ({ raia_id }) => {
       const parsed = GetPropertyInputSchema.safeParse({ raia_id });
       if (!parsed.success) {
