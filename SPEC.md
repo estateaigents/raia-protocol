@@ -89,7 +89,7 @@ RAIA and Google A2A cards coexist.
 
 `/.well-known/raia-agent.json` is not a third card: it is a deprecated alias that permanently redirects (HTTP 308) to `/.well-known/raia.json` (ADR-438 D2). `/.well-known/agent.json` likewise remains only as an alias of the canonical A2A path `/.well-known/agent-card.json`.
 
-The RAIA card is not a replacement for the native A2A card. It links to the native card with `a2a_agent_card_url` and to the A2A service with `a2a_endpoint`. A2A messages carrying RAIA payloads MUST use the schemas in `/schemas/` unchanged.
+The RAIA card is not a replacement for the native A2A card. It links to the native card with `a2a_agent_card_url` and to the A2A service with `a2a_endpoint`. A2A messages carrying RAIA payloads MUST use the schemas in `/schemas/` unchanged. For personal-agent Level 1 writes (`create_enquiry`, `schedule_viewing`), directory-to-agency P2P handovers (`a2a.handover.enquiry`), federated JWKS/DNS consent verification, and the 5-minute partner onboarding kit, see [docs/a2a-phase2-personal-agent-interop.md](docs/a2a-phase2-personal-agent-interop.md).
 
 ---
 
@@ -279,7 +279,7 @@ Response:
 }
 ```
 
-Token issuers MUST verify the presenting agent identity, bind `audience` to the receiving agent, reject scope escalation, and produce JWT claims matching [SECURITY.md](SECURITY.md). Standard errors: `400 INVALID_SCOPE`, `401 INVALID_AGENT_CREDENTIAL`, `403 LEVEL_NOT_PERMITTED`, `409 CONSENT_REVOKED`.
+Token issuers MUST verify the presenting agent identity, bind `audience` to the receiving agent, reject scope escalation, and produce JWT claims matching [SECURITY.md](SECURITY.md). Standard errors: `400 INVALID_SCOPE`, `401 INVALID_AGENT_CREDENTIAL`, `403 LEVEL_NOT_PERMITTED`, `409 CONSENT_REVOKED`. Federated Agent Card JWKS + `_raia-agent-verification` DNS TXT issuer rules for personal agents are specified in [docs/a2a-phase2-personal-agent-interop.md](docs/a2a-phase2-personal-agent-interop.md#3-federated-identity-domain-proof--l1-consent-securitymd-5-d1).
 
 ---
 
