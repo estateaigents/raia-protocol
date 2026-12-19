@@ -12,6 +12,8 @@ Published with v0.3 (November 2026). Field definitions in prose are in [SPEC.md]
 | `viewing.json` | 0.2.0 | Viewing request and confirmation — buyer agent proposes up to 3 slots, estate agent confirms one or counter-proposes |
 | `search-request.json` | 0.3.0 | Parameters of `search_properties` (A2A) and `raia_search` (MCP); unknown keys are rejected |
 | `search-response.json` | 0.3.0 | Result of `search_properties`: `properties` (cards per `property.json`), `total`, `count`, `offset`, `limit` |
+| `application-intake.json` | 0.1.0 | Viewing request or lettings offer forwarded from a portal node to the listing agency ([guide](../docs/raia-tenancy-acquisition-protocol.md)) |
+| `application-status.json` | 0.1.0 | Stage of one application, stage only |
 
 ## property.json
 
